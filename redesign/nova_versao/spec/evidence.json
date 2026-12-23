@@ -1,0 +1,198 @@
+[
+  {
+    "criterion": "a chave idempotente não grava duas vezes",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/nova_versao/tests/test_nova_versao.py::EventosTests::test_chave_idempotente_nao_grava_duas_vezes"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:20+00:00"
+  },
+  {
+    "criterion": "escritas concorrentes no ledger preservam a cadeia",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/nova_versao/tests/test_nova_versao.py::EventosTests::test_escritas_concorrentes_preservam_a_cadeia"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:20+00:00"
+  },
+  {
+    "criterion": "a transição recusa salto fora da tabela e Remoção sem autorização",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/nova_versao/tests/test_nova_versao.py::EventosTests::test_transicao_recusa_salto_e_remocao_sem_autorizacao"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:20+00:00"
+  },
+  {
+    "criterion": "o orçamento padrão é só local e pago sem teto não gasta",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/nova_versao/tests/test_nova_versao.py::OrcamentoTests::test_padrao_so_local_e_pago_sem_teto_nao_gasta"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:21+00:00"
+  },
+  {
+    "criterion": "o orçamento padrão tem 200 chamadas, 2 milhões de tokens, 120 s e R$ 0, e `orcamento.py` usa as mesmas quatro categorias da spec",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/nova_versao/tests/test_nova_versao.py::OrcamentoTests::test_valores_de_fabrica_e_quatro_categorias_da_spec"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:21+00:00"
+  },
+  {
+    "criterion": "a GPU local tem fila única e o teto de chamadas da tarefa vale",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/nova_versao/tests/test_tarefas.py::TarefasTests::test_gpu_em_fila_unica_e_teto_de_chamadas"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.08s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:21+00:00"
+  },
+  {
+    "criterion": "cancelar impede novos itens e contexto mudado manda o resultado para revisão",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/nova_versao/tests/test_tarefas.py::TarefasTests::test_cancelar_impede_novos_itens_e_contexto_mudado_vai_para_revisao"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:21+00:00"
+  },
+  {
+    "criterion": "nomes vindos de fora só entram dentro da pasta-base, e symlink para fora é recusado",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/nova_versao/tests/test_caminhos.py::CaminhosTests::test_recusa_symlink_que_aponta_para_fora"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:22+00:00"
+  },
+  {
+    "criterion": "papel só recebe rota que passou na prova e de família diferente do sintetizador",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/nova_versao/tests/test_papeis_redundancia.py::PapeisTests::test_revisor_e_de_familia_diferente_do_sintetizador"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:22+00:00"
+  },
+  {
+    "criterion": "o ensaio de retorno usa a rota alternativa quando a principal cai",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/nova_versao/tests/test_papeis_redundancia.py::RedundanciaTests::test_ensaio_de_retorno_usa_alternativa_quando_a_principal_cai"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:22+00:00"
+  },
+  {
+    "criterion": "o orçamento do turno esgota por rodadas, chamadas ou prazo",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/nova_versao/tests/test_papeis_redundancia.py::OrcamentoTurnoTests::test_esgota_por_rodadas_chamadas_e_prazo"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:23+00:00"
+  },
+  {
+    "criterion": "as sete palavras andam só pelos passos previstos e não repetem o registro",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/nova_versao/tests/test_sincronizar.py::SincronizarTests::test_propostas_andam_pelos_passos_e_a_segunda_rodada_nao_repete"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:23+00:00"
+  },
+  {
+    "criterion": "a reversão não apaga `AGATA_NV_DIR`; só remove o cache",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/nova_versao/tests/test_nova_versao.py::ReversaoTests::test_reversao_nao_apaga_dados_so_remove_cache"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:23+00:00"
+  },
+  {
+    "criterion": "a chave de provedor vai para o cofre próprio com permissão 0600 e nunca volta; o .env não é tocado",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/conexoes/tests/test_conexoes.py::CofreTests::test_chave_vai_para_o_cofre_0600_e_nunca_volta"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:24+00:00"
+  }
+]

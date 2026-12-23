@@ -1,0 +1,15 @@
+name: Defeito
+description: Algo não funciona como o README ou o AGENTS.md dizem
+labels: ["defeito"]
+body:
+  - type: textarea
+    id: o-que
+    attributes: {label: O que aconteceu, description: "Sem segredo, chave ou dado pessoal."}
+    validations: {required: true}
+  - type: textarea
+    id: como
+    attributes: {label: Como reproduzir}
+    validations: {required: true}
+  - type: input
+    id: versao
+    attributes: {label: Versão (arquivo VERSION)}

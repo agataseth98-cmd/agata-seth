@@ -1,0 +1,32 @@
+[Unit]
+Description=Agata -- seth_gateway: reidrata a Seth antes do OmniRoute (:20126)
+After=omniroute-sanitizer.service
+Requires=omniroute-sanitizer.service
+# Membro do agata.target desde 18/10/2026: a queda de energia desse dia mostrou que,
+# sem [Install], o gateway nao voltava no boot e a Seth ficava fora ate religar a mao.
+PartOf=agata.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/agata/redesign/router/seth_gateway.py
+Environment=SETH_HIDRATA_MODO=compacto
+Restart=on-failure
+RestartSec=3
+# Baseline de hardening (item 6 do plano de mitigação da auditoria do
+# Marcos, MEMÓRIAS (437)) -- ANTES deste conserto, este serviço (vê TODO o
+# tráfego da Seth, hidrata, roteia) não tinha NENHUMA diretiva de
+# hardening -- o mais exposto dos serviços da Seth era também o menos
+# isolado. Só lê REGRAS/PROJETO/MEMÓRIAS pra hidratar e responde por
+# socket -- confirmado por grep antes de aplicar, zero escrita em disco.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+ReadOnlyPaths=%h/agata
+
+# Sobe com o agata.target no boot (18/10/2026, queda de energia). O atalho `seth`
+# continua dando `start` (inofensivo se ja estiver de pe); `seth-parar` ainda para.
+[Install]
+WantedBy=agata.target

@@ -1,0 +1,9 @@
+[Unit]
+Description=Agata -- a cada hora, acumula a amostra da sombra do vigia (NAO instalada)
+
+[Timer]
+OnCalendar=hourly
+Persistent=false
+
+[Install]
+WantedBy=timers.target

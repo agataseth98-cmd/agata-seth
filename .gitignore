@@ -1,0 +1,99 @@
+# =============================================================================
+# AGATA — .gitignore
+# Repositorio publico: apenas o esqueleto reprodutivel. Memorias, diarios,
+# proposta, selos, grafos e indices de memoria ficam apenas na maquina local
+# ou servidor privado. Nunca versionados.
+# =============================================================================
+
+# --- Build / ambiente ---------------------------------------------------------
+sandbox/
+logs/
+backup/
+*.pyc
+__pycache__/
+.venv/
+*.secret
+*.key
+*.pem
+.env
+.env.*
+secrets.json
+credentials.json
+*token*.json
+
+# --- Obsidian (layout por-maquina, nao versionar) -----------------------------
+.obsidian/workspace*.json
+.obsidian/graph.json
+.obsidian/plugins/
+.obsidian/community-plugins.json
+.obsidian/**/data.json
+memoria/obsidian/
+memoria/obsidian-inbox/
+
+# --- Memoria do sistema Agata — LOCAL APENAS, nunca publico ------------------
+# Nivel quente
+MEMÓRIAS.md
+MEMÓRIAS.md.lock
+# Nivel morno
+MEMORIAS-MORNO.md
+# Nivel frio
+memoria/frio/
+# Missoes
+memoria/missoes/
+# Qualquer .md dentro de memoria/ (nativo da maquina)
+memoria/*.md
+# Logs de sincronizacao de memoria
+memoria/*.log
+# Diario da Seth
+SETH-DIARIO.md
+SETH-DIARIO.md.lock
+# Selos e cadeia de selos
+SELOS.txt
+SELOS.chain
+# Hidratacao por modelo (contem MOD/nonce sensível)
+.hidrata-*.md
+.hidrata.md
+.hidrata-seth.md
+# Indices derivados de memoria (regeneraveis localmente)
+INDICE_MEMORIAS.md
+INDICE_MEMORIAS_PALAVRAS-CHAVE.md
+
+# --- Propostas / assinaturas — fluxo P-8 local --------------------------------
+propostas/
+!.github/
+
+# --- Artefatos derivados ------------------------------------------------------
+graphify-out/
+*.bundle
+*.bak.*
+home/
+
+# --- Artefatos Obsidian soltos na raiz ----------------------------------------
+/INICIO.md
+/estado.md
+/timeline.md
+/_LEIA.md
+/moc-*.md
+/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md
+/.trash/
+
+# --- Redesenho local ----------------------------------------------------------
+redesign/**/.venv/
+redesign/**/__pycache__/
+redesign/**/*.pyc
+redesign/mcp/.venv/
+redesign/grafo/paralelo-runs/
+
+# --- TTS Piper (voz local, ~60MB) ---------------------------------------------
+redesign/router/tts-piper/voices/
+
+# --- Relatorios de pesquisa de modelos (leitura local apenas) -----------------
+propostas/modelos-gratuitos-*.md
+
+# --- Historico / ferramentas externas -----------------------------------------
+hermes/
+SOUL.md
+
+# =============================================================================
+# Fim do .gitignore
+# =============================================================================

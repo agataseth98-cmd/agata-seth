@@ -1,0 +1,21 @@
+[Unit]
+Description=Agata -- carteiro local do Correio: entrega pedidos PARA: aos modelos, sem gastar token de orquestrador
+After=painel-operacional.service
+PartOf=agata.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/agata/scripts/carteiro.py --loop
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+ReadOnlyPaths=%h/agata
+ReadWritePaths=%h/.local/share/agata
+
+[Install]
+WantedBy=agata.target

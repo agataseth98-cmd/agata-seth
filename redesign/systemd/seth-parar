@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Desliga a Seth INTEIRA (atalho "parar Seth"): vigias, Obsidian, navegador do sistema,
+# serviços e a espinha (agata.target). Libera tudo, inclusive a VRAM da
+# RTX 4060 e os modelos carregados no Ollama.
+# O Chromium é só do sistema Agata, então fechá-lo inteiro não atinge outro uso.
+# O LibreChat saiu deste atalho em 07/11/2026 (contêineres excluídos pelo Humano).
+# Fonte versionada: ~/agata/redesign/systemd/seth-parar
+DIARIO=~/.cache/agata/sincronia/eventos.log
+# Vigias primeiro: a parada da Seth não deve gerar alertas de "serviço caiu".
+systemctl --user stop agata-vigia@claude.service agata-vigia@codex.service 2>/dev/null || true
+echo "$(TZ=America/Sao_Paulo date +%H:%M) SETH parando (atalho parar Seth)" >> "$DIARIO" 2>/dev/null || true
+# Obsidian: o app roda no escopo Flatpak, então parar o serviço não o fecha.
+flatpak kill md.obsidian.Obsidian 2>/dev/null || true
+# Navegador: fecha o processo dono do perfil do Chromium (SingletonLock), só se for o Chromium.
+_lock=$(readlink "$HOME/.config/chromium/SingletonLock" 2>/dev/null || true)
+_pid=${_lock##*-}
+if [ -n "$_pid" ] && grep -q 'chrom' "/proc/$_pid/comm" 2>/dev/null; then
+  kill -TERM -- "-$_pid" 2>/dev/null || kill -TERM "$_pid" 2>/dev/null || true
+fi
+systemctl --user stop piper-tts.service 2>/dev/null || true
+systemctl --user stop ouvido-agata.service 2>/dev/null || true
+systemctl --user stop painel-operacional.service 2>/dev/null || true
+systemctl --user stop seth-gateway.service seth-escriba.service seth-verificador.service 2>/dev/null || true
+systemctl --user stop discord-mcp.service navegador-mcp.service 2>/dev/null || true
+# descarrega os modelos ativos do Ollama do sistema (:11434) -- sem sudo. Só descarrega: NÃO para o
+# ollama.service, que é a fonte única e fica sempre no ar (16/12/2026).
+if command -v ollama >/dev/null 2>&1 && systemctl is-active --quiet ollama; then
+  ollama ps 2>/dev/null | awk 'NR>1 && $1 != "" {print $1}' | while read -r _m; do
+    [ -n "$_m" ] && ollama stop "$_m" 2>/dev/null || true
+  done
+fi
+# espinha: no stop o agata-drain roda antes e drena o WAL -> nunca corta no meio
+# de um commit. Derruba os servicos + o MoE :20129 (libera a VRAM).
+systemctl --user stop agata.target 2>/dev/null || true
+
+# Notificação por componente (Humano, 06/11/2026: "deve ter notificação em todos").
+_notifica_unidades() {
+  local _u _st
+  for _u in "$@"; do
+    _st=$(systemctl --user is-active "$_u" 2>/dev/null || true)
+    notify-send -a Seth "$_u" "${_st:-desconhecido}" 2>/dev/null || true
+  done
+}
+_notifica_unidades seth-gateway.service seth-escriba.service seth-verificador.service painel-operacional.service piper-tts.service discord-mcp.service navegador-mcp.service ouvido-agata.service omniroute.service omniroute-sanitizer.service openvino-embeddings.service openvino-whisper.service laya-roteador.service ollaya.service obsidian-ro-proxy.service agata.target
+notify-send -a Seth "Seth" "parada por completo" 2>/dev/null || true

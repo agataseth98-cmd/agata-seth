@@ -1,0 +1,6 @@
+[Unit]
+Description=Agata - teste dos 8 dias do token OAuth da conta do projeto (MEMÓRIAS 285)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash -lc 'echo "=== $(date -Is) ===" >> %h/.config/agata/google-project/verificacao-8dias.log; python3 %h/agata/scripts/verificar_token.py >> %h/.config/agata/google-project/verificacao-8dias.log 2>&1; echo "exit=$?" >> %h/.config/agata/google-project/verificacao-8dias.log'

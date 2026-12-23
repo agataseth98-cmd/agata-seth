@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "decisoes": {
+    "D2": "dado pessoal só em rota local nas rotas novas",
+    "D3": "cota gratuita compartilhada sem teto, com aviso",
+    "D4": "rota local por tipo: so o modelo que ganhou na auditoria de conteudo (qwen3-30b: json, codigo, contexto); os demais ficam catalogados com tipos vazios; o painel so restringe; Ollama fora = regra de sempre",
+    "D5": "rota de nuvem gratuita por tipo (19/11/2026, ordem do Humano): so classe publica (nunca pessoal nem segredo; sai pelo sanitizador), so na faixa publica do gateway, queda segura para a fila de sempre; o painel so restringe"
+  },
+  "rotas": [
+    {
+      "id": "local-qwen",
+      "provedor": "ollama",
+      "modelo": "qwen3.5-9b-64k",
+      "categoria": "local",
+      "classes_permitidas": [
+        "publico",
+        "sintetico",
+        "pessoal"
+      ],
+      "treina_com_prompts": "nao_aplica",
+      "cota": "sem cota (hardware local)",
+      "compartilhada_com_seth": false,
+      "cota_medida": false,
+      "conferida_em": "2026-11-06",
+      "fonte": "PROJETO.md (fundo local da cadeia da Seth)",
+      "tipos": [],
+      "papel": "reserva (fim das filas; não é escolhida por tipo)"
+    },
+    {
+      "id": "local-qwen3-30b",
+      "provedor": "ollama",
+      "modelo": "qwen3-30b-a3b-64k:latest",
+      "categoria": "local",
+      "classes_permitidas": [
+        "publico",
+        "sintetico",
+        "pessoal"
+      ],
+      "tipos": [
+        "json",
+        "codigo",
+        "contexto"
+      ],
+      "prioridade": 20,
+      "max_tokens_entrada": 48000,
+      "treina_com_prompts": "nao_aplica",
+      "cota": "sem cota (hardware local)",
+      "compartilhada_com_seth": false,
+      "cota_medida": false,
+      "conferida_em": "2026-11-18",
+      "fonte": "porta_entrada + auditoria de conteudo 18/11/2026: json 5/0/1, codigo 4/1/1, contexto 3/1/0 (melhor nos tres)"
+    },
+    {
+      "id": "local-rlm",
+      "provedor": "ollama",
+      "modelo": "rlm-qwen3-8b-teste:latest",
+      "categoria": "local",
+      "classes_permitidas": [
+        "publico",
+        "sintetico",
+        "pessoal"
+      ],
+      "tipos": [],
+      "prioridade": 10,
+      "max_tokens_entrada": 12000,
+      "treina_com_prompts": "nao_aplica",
+      "cota": "sem cota (hardware local)",
+      "compartilhada_com_seth": false,
+      "cota_medida": false,
+      "conferida_em": "2026-11-18",
+      "fonte": "porta_entrada 18/11/2026 (competicao-locais-18-11); 1/5 em ferramenta e vaza </think>",
+      "papel": "catalogado, nao roteado (auditoria de conteudo 18/11/2026)"
+    },
+    {
+      "id": "local-lumi",
+      "provedor": "ollama",
+      "modelo": "lumi-4b:latest",
+      "categoria": "local",
+      "classes_permitidas": [
+        "publico",
+        "sintetico",
+        "pessoal"
+      ],
+      "tipos": [],
+      "prioridade": 10,
+      "max_tokens_entrada": 24000,
+      "treina_com_prompts": "nao_aplica",
+      "cota": "sem cota (hardware local)",
+      "compartilhada_com_seth": false,
+      "cota_medida": false,
+      "conferida_em": "2026-11-18",
+      "fonte": "porta_entrada 18/11/2026 (competicao-locais-18-11); repete texto em contexto",
+      "papel": "catalogado, nao roteado (auditoria de conteudo 18/11/2026)"
+    },
+    {
+      "id": "gemini-flash",
+      "provedor": "gemini",
+      "modelo": "gemini-2.5-flash",
+      "categoria": "gratuito",
+      "classes_permitidas": [
+        "publico",
+        "sintetico"
+      ],
+      "treina_com_prompts": "nao_conferido",
+      "cota": "~20 requisições por dia (PROVEDORES.md, linha 133)",
+      "compartilhada_com_seth": true,
+      "cota_medida": false,
+      "conferida_em": "2026-09-02",
+      "fonte": "redesign/router/PROVEDORES.md"
+    },
+    {
+      "id": "openrouter-free",
+      "provedor": "openrouter",
+      "modelo": "*:free (rotativo)",
+      "categoria": "gratuito",
+      "classes_permitidas": [
+        "publico",
+        "sintetico"
+      ],
+      "treina_com_prompts": "nao_conferido",
+      "cota": "volátil; modelos :free rotacionam",
+      "compartilhada_com_seth": true,
+      "cota_medida": false,
+      "conferida_em": "2026-09-02",
+      "fonte": "redesign/router/PROVEDORES.md"
+    },
+    {
+      "id": "zai-glm",
+      "provedor": "zai",
+      "modelo": "glm-4.7-flash",
+      "categoria": "gratuito",
+      "classes_permitidas": [
+        "publico",
+        "sintetico"
+      ],
+      "treina_com_prompts": "nao_conferido",
+      "cota": "não medida",
+      "compartilhada_com_seth": true,
+      "cota_medida": false,
+      "conferida_em": "2026-09-02",
+      "fonte": "redesign/router/PROVEDORES.md"
+    },
+    {
+      "id": "huggingface-llama",
+      "provedor": "huggingface",
+      "modelo": "Llama-3.3-70B-Instruct",
+      "categoria": "gratuito",
+      "classes_permitidas": [],
+      "treina_com_prompts": "nao_conferido",
+      "cota": "sem crédito (HTTP 402 desde 22/09)",
+      "compartilhada_com_seth": true,
+      "cota_medida": true,
+      "conferida_em": "2026-11-06",
+      "fonte": "medição do Conselho Remoto em 06/11/2026 (registro privado, não citado aqui)"
+    },
+    {
+      "id": "nvidia-laguna-xs",
+      "provedor": "nvidia",
+      "modelo": "poolside/laguna-xs-2.1",
+      "categoria": "gratuito",
+      "classes_permitidas": [
+        "publico"
+      ],
+      "tipos": [],
+      "prioridade": 10,
+      "max_tokens_entrada": 6000,
+      "treina_com_prompts": "nao_conferido_aceito_pelo_humano",
+      "cota": "nao medida (NVIDIA NIM gratuito, conexao nvidia no OmniRoute)",
+      "compartilhada_com_seth": false,
+      "cota_medida": false,
+      "conferida_em": "2026-11-19",
+      "fonte": "prova NVIDIA 18-19/11/2026 (porta de entrada), comparacao-19-11.txt; liberado pelo Humano no painel em 19/11 08:19: ferramenta 1.00, p50 2,12 s; escreveu sem portao (aviso); treino: o Humano aceitou em 19/11/2026 09:06 o uso possivel dos pedidos publicos para treino pela NVIDIA; termos especificos da API trial deram 404; termos gerais v. 15/07/2026 e privacidade 22/09/2025 nao tratam de prompts de API",
+      "papel": "catalogado e liberado no painel, sem rota (19/11/2026): a rota de nuvem so existe na faixa publica, que retira as ferramentas antes de sair; o tipo ferramenta nunca chega aqui. Provou ferramenta 1.00, p50 2,12 s (aviso: escreveu sem portao)"
+    },
+    {
+      "id": "nvidia-nemotron-super-vl",
+      "provedor": "nvidia",
+      "modelo": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "categoria": "gratuito",
+      "classes_permitidas": [
+        "publico"
+      ],
+      "tipos": [
+        "conversa"
+      ],
+      "prioridade": 10,
+      "max_tokens_entrada": 6000,
+      "treina_com_prompts": "nao_conferido_aceito_pelo_humano",
+      "cota": "nao medida (NVIDIA NIM gratuito, conexao nvidia no OmniRoute)",
+      "compartilhada_com_seth": false,
+      "cota_medida": false,
+      "conferida_em": "2026-11-19",
+      "fonte": "prova NVIDIA 18-19/11/2026 (porta de entrada), comparacao-19-11.txt; liberado pelo Humano no painel em 19/11 08:19: conversa 1.00, p50 6,51 s; treino: o Humano aceitou em 19/11/2026 09:06 o uso possivel dos pedidos publicos para treino pela NVIDIA; termos especificos da API trial deram 404; termos gerais v. 15/07/2026 e privacidade 22/09/2025 nao tratam de prompts de API"
+    },
+    {
+      "id": "nvidia-nemotron-bolt",
+      "provedor": "nvidia",
+      "modelo": "nvidia/nemotron-3.5-bolt-e4b",
+      "categoria": "gratuito",
+      "classes_permitidas": [
+        "publico"
+      ],
+      "tipos": [
+        "codigo",
+        "json"
+      ],
+      "prioridade": 10,
+      "max_tokens_entrada": 6000,
+      "treina_com_prompts": "nao_conferido_aceito_pelo_humano",
+      "cota": "nao medida (NVIDIA NIM gratuito, conexao nvidia no OmniRoute)",
+      "compartilhada_com_seth": false,
+      "cota_medida": false,
+      "conferida_em": "2026-11-19",
+      "fonte": "prova NVIDIA 18-19/11/2026 (porta de entrada), comparacao-19-11.txt; liberado pelo Humano no painel em 19/11 08:19: codigo 1.00 e json 1.00, p50 1,56 s; treino: o Humano aceitou em 19/11/2026 09:06 o uso possivel dos pedidos publicos para treino pela NVIDIA; termos especificos da API trial deram 404; termos gerais v. 15/07/2026 e privacidade 22/09/2025 nao tratam de prompts de API"
+    }
+  ]
+}

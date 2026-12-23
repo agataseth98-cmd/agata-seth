@@ -1,0 +1,32 @@
+{
+  "_nota": "Mapa capacidade -> modelo (provedor/modelo do OpenCode). Medido em 16/12/2026: so o provedor agata-local executa ferramentas (read/write/bash). Modelo de nuvem pelo gateway usa a rota publica, SEM ferramentas por desenho (seth_gateway.py): gemini disse que nao tinha ferramentas e laguna respondeu 'feito' sem criar o arquivo. Nuvem serve so para texto (pareceres via scripts/convocar.py), nunca como executor. scripts/bench_opencode.py --gravar preenche a qualidade.",
+  "codigo": {
+    "modelo": "agata-local/qwen3.5-9b-64k:latest",
+    "medido": true,
+    "escopo": "bug de uma linha em UM arquivo, com teste de aceite pronto e revisao do coordenador (Claude); nao vale para 2 ou mais arquivos nem tarefa aberta",
+    "bench": {
+      "agata-local/qwen3.5-9b-64k:latest": {
+        "passou": 10,
+        "total": 12,
+        "segundos_por_alvo": "70 a 206"
+      }
+    },
+    "fonte": "bench_opencode.py --rodadas 3 (16/12/2026, 4 alvos x 3 rodadas, FRAQUEZAS C14c); gravado por ordem escrita do Humano no chat; reverter: git revert do commit",
+    "anterior": "agata-local/qwen3-30b-a3b-64k:latest (medido: nao concluiu, C14)"
+  },
+  "revisao": {
+    "modelo": "agata-local/qwen3-30b-a3b-64k:latest",
+    "medido": false,
+    "fonte": "16/12/2026: OpenCode chamou write e criou arquivo (medido); ainda sem benchmark de qualidade"
+  },
+  "exploracao": {
+    "modelo": "agata-local/qwen3-30b-a3b-64k:latest",
+    "medido": false,
+    "fonte": "16/12/2026: OpenCode chamou write e criou arquivo (medido); ainda sem benchmark de qualidade"
+  },
+  "ci": {
+    "modelo": "agata-local/qwen3-30b-a3b-64k:latest",
+    "medido": false,
+    "fonte": "16/12/2026: OpenCode chamou write e criou arquivo (medido); ainda sem benchmark de qualidade"
+  }
+}

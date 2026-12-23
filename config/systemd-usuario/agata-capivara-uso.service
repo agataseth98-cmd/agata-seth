@@ -1,0 +1,6 @@
+[Unit]
+Description=Ágata — Capivara incorpora o uso real do gateway à camada observado (sem texto, só rótulos e números)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I %h/agata/scripts/capivara_capacidades.py --incorporar-uso

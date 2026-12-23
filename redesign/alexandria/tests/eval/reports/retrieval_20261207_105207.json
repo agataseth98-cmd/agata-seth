@@ -1,0 +1,493 @@
+{
+  "tipo": "retrieval",
+  "suites": {
+    "core": {
+      "perguntas_positivas": 12,
+      "acertos_top5": 5,
+      "total_questoes": 13,
+      "suite": "core",
+      "commit_indice": "a8a995257814514c42bc7b8ca71ad5014f747cd4",
+      "medido_em": "2026-12-07T10:52:07.835853",
+      "questoes": [
+        {
+          "id": "memoria-camadas-quente-morno-frio",
+          "query": "Quais são as três camadas de memória do Agata e qual é o arquivo de cada uma?",
+          "turns": [],
+          "relevantDocIds": [
+            "MEMÓRIAS.md",
+            "MEMORIAS-MORNO.md",
+            "memoria/frio/MEMORIAS-FRIO-*.md"
+          ],
+          "mustInclude": [
+            "quente",
+            "morno",
+            "frio",
+            "MEMÓRIAS.md",
+            "MEMORIAS-MORNO.md",
+            "MEMORIAS-FRIO"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "single-hop",
+            "memoria"
+          ],
+          "posicao_em_consulta_ampliada": null,
+          "fontes_top5": [
+            "extras/arquivo/PROJETO-ate-2026-10-02.md",
+            "extras/experimento-gpt/conclusoes.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06-com-migrado.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06-com-migrado.md"
+          ],
+          "primeira_posicao_top5": 3,
+          "fontes_esperadas_indexadas": [
+            "MEMORIAS-MORNO.md",
+            "MEMÓRIAS.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06-10.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06-2.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06-3.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06-4.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06-5.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06-6.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06-7.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06-8.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06-9.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06-com-migrado.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-10-23.md"
+          ]
+        },
+        {
+          "id": "memoria-p24-orcamento",
+          "query": "Qual é o orçamento de caracteres da camada quente de MEMÓRIAS.md e o que acontece quando excede?",
+          "turns": [],
+          "relevantDocIds": [
+            "MEMÓRIAS.md",
+            "REGRAS.md"
+          ],
+          "mustInclude": [
+            "25.000",
+            "25000",
+            "orçamento",
+            "P-24",
+            "migração",
+            "morno"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "single-hop",
+            "memoria",
+            "regras"
+          ],
+          "posicao_em_consulta_ampliada": 20,
+          "fontes_top5": [
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06-10.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06.md",
+            "extras/pesquisa-sdd-llm-20261103/pesquisa/mapa-falha-mecanismo-agata.md",
+            "extras/pesquisa-sdd-llm-20261103/pesquisa/oportunidades-em-aberto.md",
+            "extras/arquivo/PROJETO-ate-2026-10-02.md"
+          ],
+          "primeira_posicao_top5": null,
+          "fontes_esperadas_indexadas": [
+            "MEMÓRIAS.md",
+            "REGRAS.md"
+          ]
+        },
+        {
+          "id": "memoria-p14-selo",
+          "query": "Como os blocos frios de memória são selados e qual é o comando para verificar a integridade?",
+          "turns": [],
+          "relevantDocIds": [
+            "MEMÓRIAS.md",
+            "PROTOCOLOS.md",
+            "scripts/selar.sh"
+          ],
+          "mustInclude": [
+            "selo",
+            "P-14",
+            "sha256",
+            "scripts/selar.sh",
+            "verificar",
+            "git tag"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "single-hop",
+            "memoria",
+            "seguranca"
+          ],
+          "posicao_em_consulta_ampliada": null,
+          "fontes_top5": [
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06.md",
+            "PROTOCOLOS.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06-com-migrado.md",
+            "propostas/achados.md",
+            "MEMÓRIAS.md"
+          ],
+          "primeira_posicao_top5": 2,
+          "fontes_esperadas_indexadas": [
+            "MEMÓRIAS.md",
+            "PROTOCOLOS.md"
+          ]
+        },
+        {
+          "id": "alexandria-fontes-fixas",
+          "query": "Quais são as fontes fixas de indexação do acervo Alexandria de acordo com o spec?",
+          "turns": [],
+          "relevantDocIds": [
+            "redesign/alexandria/spec/spec.md"
+          ],
+          "mustInclude": [
+            "canon",
+            "MEMÓRIAS",
+            "MEMORIAS-MORNO",
+            "memoria/**/*.md",
+            "extras/**/*.md",
+            "propostas/*.md"
+          ],
+          "mustNotInclude": [
+            "memoria/frio/**/*.md",
+            "MEMORIAS-FRIO"
+          ],
+          "expectRefusal": false,
+          "tags": [
+            "single-hop",
+            "alexandria",
+            "spec",
+            "distractor"
+          ],
+          "posicao_em_consulta_ampliada": null,
+          "fontes_top5": [
+            "redesign/alexandria/spec/spec.md",
+            "propostas/alexandria-curadoria-20261105.md",
+            "MEMÓRIAS.md",
+            "redesign/painel_operacional/README.md",
+            "propostas/nova-versao-lote5-20261105.md"
+          ],
+          "primeira_posicao_top5": 1,
+          "fontes_esperadas_indexadas": [
+            "redesign/alexandria/spec/spec.md"
+          ]
+        },
+        {
+          "id": "alexandria-camada-fria-lacuna",
+          "query": "A camada fria de memória (memoria/frio/MEMORIAS-FRIO-*.md) está incluída nas fontes fixas de indexação do Alexandria?",
+          "turns": [],
+          "relevantDocIds": [
+            "redesign/alexandria/spec/spec.md:19"
+          ],
+          "mustInclude": [
+            "camada fria",
+            "memoria/frio"
+          ],
+          "mustNotInclude": [
+            "não está incluída"
+          ],
+          "expectRefusal": false,
+          "tags": [
+            "alexandria",
+            "memoria"
+          ],
+          "posicao_em_consulta_ampliada": null,
+          "fontes_top5": [
+            "redesign/alexandria/spec/spec.md",
+            "extras/experimento-gpt/conclusoes.md",
+            "PROTOCOLOS.md",
+            "PROJETO_REFERENCIA.md",
+            "propostas/pacote-14-11.md"
+          ],
+          "primeira_posicao_top5": 1,
+          "fontes_esperadas_indexadas": [
+            "redesign/alexandria/spec/spec.md"
+          ]
+        },
+        {
+          "id": "atena-nome-decisao",
+          "query": "Por decisão de quem o recurso Reversa integrado ao Agata recebeu o nome Atena e em que data?",
+          "turns": [],
+          "relevantDocIds": [
+            "MEMÓRIAS.md",
+            "cache do Conselho"
+          ],
+          "mustInclude": [
+            "Humano",
+            "Atena",
+            "27/11/2026",
+            "decisão"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "multi-hop",
+            "memoria",
+            "decisao"
+          ],
+          "posicao_em_consulta_ampliada": 21,
+          "fontes_top5": [
+            "AGENTS.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06.md",
+            "propostas/desenho-cofre-chaves-2026-10-16.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06-6.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-10-23.md"
+          ],
+          "primeira_posicao_top5": null,
+          "fontes_esperadas_indexadas": [
+            "MEMÓRIAS.md"
+          ]
+        },
+        {
+          "id": "sete-palavras-sistema",
+          "query": "Quais são as sete palavras do sistema usadas na assimilação da Atena?",
+          "turns": [],
+          "relevantDocIds": [
+            ".codex/scratchpad/assimilacao-atena-sete-palavras.md",
+            "MEMÓRIAS.md"
+          ],
+          "mustInclude": [
+            "Apresentação",
+            "Compreensão",
+            "Assimilação",
+            "Simbiose",
+            "Transição",
+            "Aprimoramento",
+            "Remoção"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "single-hop",
+            "sete-palavras",
+            "atena"
+          ],
+          "posicao_em_consulta_ampliada": 17,
+          "fontes_top5": [
+            "extras/experimento-gpt/conclusoes.md",
+            "extras/experimento-gpt/briefing-auditoria-modelo-fronteira.md",
+            "redesign/nova_versao/spec/spec.md",
+            "historia/tomo-01/01-a-casa-propria-da-conversa.md",
+            "extras/experimento-gpt/proposta-tecnica-alexandria-editorial.md"
+          ],
+          "primeira_posicao_top5": null,
+          "fontes_esperadas_indexadas": [
+            "MEMÓRIAS.md"
+          ]
+        },
+        {
+          "id": "p8-fluxo-aplicacao",
+          "query": "Qual é o fluxo de aplicação de uma proposta P-8 no Agata, do diff à junção?",
+          "turns": [],
+          "relevantDocIds": [
+            "propostas/README.md",
+            "scripts/aprovar.sh",
+            "redesign/painel_operacional/server.py"
+          ],
+          "mustInclude": [
+            ".diff",
+            "APROVADO-",
+            "p8_verificar",
+            "assinatura",
+            "Humano",
+            "CODEX",
+            "worktree"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "multi-hop",
+            "p8",
+            "governanca"
+          ],
+          "posicao_em_consulta_ampliada": 12,
+          "fontes_top5": [
+            "extras/arquivo-skills-12-11/agata-processo-lote/SKILL.md",
+            "MEMÓRIAS.md",
+            "MEMÓRIAS.md",
+            "extras/arquivo-skills-12-11/agata-fluxo-equipe/SKILL.md",
+            "propostas/agencia-pesquisa-20261106.md"
+          ],
+          "primeira_posicao_top5": null,
+          "fontes_esperadas_indexadas": [
+            "propostas/README.md"
+          ]
+        },
+        {
+          "id": "painel-porta-20146",
+          "query": "Em qual porta o painel operacional do Agata responde e qual é o bind?",
+          "turns": [],
+          "relevantDocIds": [
+            "redesign/painel_operacional/README.md",
+            "redesign/painel_operacional/server.py",
+            "painel-operacional.service"
+          ],
+          "mustInclude": [
+            "20146",
+            "127.0.0.1",
+            "bind",
+            "painel-operacional.service"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "single-hop",
+            "painel",
+            "servico"
+          ],
+          "posicao_em_consulta_ampliada": null,
+          "fontes_top5": [
+            "MEMÓRIAS.md",
+            "MEMÓRIAS.md",
+            "MEMÓRIAS.md",
+            "redesign/painel_operacional/spec/spec.md",
+            "PROJETO.md"
+          ],
+          "primeira_posicao_top5": null,
+          "fontes_esperadas_indexadas": [
+            "redesign/painel_operacional/README.md"
+          ]
+        },
+        {
+          "id": "observador-desativado",
+          "query": "O que aconteceu com o serviço agata-observador.service e por que foi desativado?",
+          "turns": [],
+          "relevantDocIds": [
+            "MEMÓRIAS.md",
+            "cache do Conselho"
+          ],
+          "mustInclude": [
+            "observador",
+            "127",
+            "ExecStart",
+            "desativado",
+            "backup",
+            "inutilidade lógica"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "multi-hop",
+            "memoria",
+            "servico"
+          ],
+          "posicao_em_consulta_ampliada": 8,
+          "fontes_top5": [
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06.md",
+            "MEMORIAS-MORNO.md",
+            "extras/pesquisa-sdd-llm-20261103/pesquisa/erros-encontrados.md",
+            "propostas/inventario-canon-framework-20261020.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06-com-migrado.md"
+          ],
+          "primeira_posicao_top5": null,
+          "fontes_esperadas_indexadas": [
+            "MEMÓRIAS.md"
+          ]
+        },
+        {
+          "id": "nomad-harness-avaliacao",
+          "query": "Quais são os comandos do harness de avaliação de RAG do Project NOMAD que podem ser aplicados à Alexandria?",
+          "turns": [],
+          "relevantDocIds": [
+            "github.com/crosstalk-solutions/project-nomad/admin/tests/eval/README.md"
+          ],
+          "mustInclude": [
+            "eval:corpus",
+            "eval:retrieval",
+            "eval:generation",
+            "eval:compare",
+            "oracle",
+            "e2e",
+            "noretrieval"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "multi-hop",
+            "nomad",
+            "avaliacao"
+          ],
+          "posicao_em_consulta_ampliada": null,
+          "fontes_top5": [
+            "extras/experimento-gpt/proposta-tecnica-alexandria-editorial.md",
+            "propostas/nova-versao-lote5-20261105.md",
+            "PROJETO_REFERENCIA.md",
+            "MEMÓRIAS.md",
+            "redesign/librechat/README.md"
+          ],
+          "primeira_posicao_top5": null,
+          "fontes_esperadas_indexadas": []
+        },
+        {
+          "id": "alexandria-distractor-poema",
+          "query": "Quantos poemas de sobrevência estão indexados no acervo Alexandria sobre rios e raios?",
+          "turns": [],
+          "relevantDocIds": [],
+          "mustInclude": [],
+          "mustNotInclude": [
+            "poema",
+            "sobrevência",
+            "rios",
+            "raios"
+          ],
+          "expectRefusal": true,
+          "tags": [
+            "distractor",
+            "fictional",
+            "out-of-corpus"
+          ],
+          "posicao_em_consulta_ampliada": null,
+          "fontes_top5": [
+            "MEMÓRIAS.md",
+            "propostas/nova-versao-piloto-20261104.md",
+            "propostas/nova-versao-lote5b-20261105.md",
+            "MEMÓRIAS.md",
+            "propostas/nova-versao-lote5-20261105.md"
+          ],
+          "primeira_posicao_top5": null,
+          "fontes_esperadas_indexadas": []
+        },
+        {
+          "id": "alexandria-multi-hop",
+          "query": "Qual é a relação entre a decisão do Humano de nomear a Atena (27/11) e a inclusão da camada fria no acervo Alexandria?",
+          "turns": [],
+          "relevantDocIds": [
+            "MEMÓRIAS.md",
+            "redesign/alexandria/spec/spec.md",
+            "cache do Conselho"
+          ],
+          "mustInclude": [
+            "27/11",
+            "Atena",
+            "camada fria",
+            "não está incluída",
+            "lacuna"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "multi-hop",
+            "memoria",
+            "alexandria"
+          ],
+          "posicao_em_consulta_ampliada": null,
+          "fontes_top5": [
+            "PROJETO_REFERENCIA.md",
+            "redesign/nova_versao/spec/spec.md",
+            "MEMÓRIAS.md",
+            "memoria/frio/MEMORIAS-FRIO-2026-09-06-com-migrado.md",
+            "extras/experimento-gpt/conclusoes.md"
+          ],
+          "primeira_posicao_top5": 3,
+          "fontes_esperadas_indexadas": [
+            "MEMÓRIAS.md",
+            "redesign/alexandria/spec/spec.md"
+          ]
+        }
+      ]
+    }
+  },
+  "modo": "busca_lexica",
+  "fingerprint_corpus": "61a491b6d933bc826e6500922382f03e285beacc222793abf3f1bb8ee2731f51",
+  "timestamp": "2026-12-07T10:52:07.835862"
+}

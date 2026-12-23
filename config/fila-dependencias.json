@@ -1,0 +1,240 @@
+{
+ "_nota": "prio: ordem fixada pela Seth em 17/12 (recado 2110): 1 portao+injecao, 2 Alexandria/NOMAD, 3 substituto+rodada dura, 4 RBAC, 5 rotulos; 6 = o resto. depende: ids que precisam fechar antes. humano: o item so anda com decisao dele.",
+ "da464c3f58": {
+  "prio": 1,
+  "depende": []
+ },
+ "c0e6406eb8": {
+  "prio": 1,
+  "depende": [
+   "da464c3f58"
+  ],
+  "humano": true
+ },
+ "cd93b6f88f": {
+  "prio": 2,
+  "depende": []
+ },
+ "d2cc22e17a": {
+  "prio": 2,
+  "depende": [
+   "cd93b6f88f"
+  ],
+  "humano": true
+ },
+ "7fda24ce7a": {
+  "prio": 3,
+  "depende": []
+ },
+ "afce1e7d87": {
+  "prio": 3,
+  "depende": [
+   "7fda24ce7a"
+  ],
+  "humano": true
+ },
+ "2e0c8141fc": {
+  "prio": 4,
+  "depende": [],
+  "humano": true
+ },
+ "a89e637371": {
+  "prio": 5,
+  "depende": [],
+  "humano": true
+ },
+ "15565ec99e": {
+  "prio": 6,
+  "depende": [],
+  "humano": true
+ },
+ "b2a936161d": {
+  "prio": 6,
+  "depende": []
+ },
+ "79f7293892": {
+  "prio": 6,
+  "depende": [
+   "b2a936161d"
+  ]
+ },
+ "c22c690320": {
+  "prio": 6,
+  "depende": [
+   "cd93b6f88f"
+  ]
+ },
+ "d2ec9caa82": {
+  "prio": 7,
+  "depende": [],
+  "humano": true
+ },
+ "bb03d455f7": {
+  "prio": 6,
+  "depende": [],
+  "humano": true
+ },
+ "c8679f311f": {
+  "prio": 6,
+  "depende": []
+ },
+ "08b67cfc2a": {
+  "prio": 6,
+  "depende": [],
+  "humano": true
+ },
+ "549ef5610a": {
+  "prio": 6,
+  "depende": [],
+  "humano": true
+ },
+ "296f98bb59": {
+  "prio": 1,
+  "depende": [],
+  "humano": true
+ },
+ "249c52cf30": {
+  "prio": 2,
+  "depende": [],
+  "humano": true
+ },
+ "8fe0b79d0b": {
+  "prio": 6,
+  "depende": []
+ },
+ "35925c80d4": {
+  "prio": 6,
+  "depende": [
+   "8fe0b79d0b"
+  ]
+ },
+ "a9df0a928c": {
+  "prio": 3,
+  "depende": []
+ },
+ "4dab4e79b0": {
+  "prio": 6,
+  "depende": [
+   "8fe0b79d0b"
+  ]
+ },
+ "215524aca7": {
+  "prio": 6,
+  "depende": [
+   "4dab4e79b0",
+   "35925c80d4",
+   "a9df0a928c"
+  ],
+  "humano": true
+ },
+ "ab73c44f31": {
+  "prio": 1,
+  "depende": []
+ },
+ "cda704be87": {
+  "prio": 2,
+  "depende": [],
+  "humano": true
+ },
+ "08a37143df": {
+  "prio": 2,
+  "depende": []
+ },
+ "eb362e3c03": {
+  "prio": 2,
+  "depende": [
+   "4923d18170"
+  ]
+ },
+ "c8380d1f08": {
+  "prio": 2,
+  "depende": []
+ },
+ "d81ceff9bc": {
+  "prio": 2,
+  "depende": [
+   "4923d18170"
+  ]
+ },
+ "d3ef3b8306": {
+  "prio": 2,
+  "depende": [],
+  "humano": true
+ },
+ "20d09c687e": {
+  "prio": 2,
+  "depende": [
+   "4923d18170"
+  ]
+ },
+ "7071895eea": {
+  "prio": 3,
+  "depende": [
+   "20d09c687e"
+  ]
+ },
+ "ee7e6ff4bc": {
+  "prio": 2,
+  "depende": []
+ },
+ "23c49c35e8": {
+  "prio": 3,
+  "depende": [
+   "ee7e6ff4bc",
+   "08a37143df"
+  ]
+ },
+ "fcb26be3f2": {
+  "prio": 3,
+  "depende": [
+   "08a37143df"
+  ]
+ },
+ "62130ef7e0": {
+  "prio": 2,
+  "depende": [
+   "08a37143df",
+   "ee7e6ff4bc"
+  ]
+ },
+ "48c2698e3a": {
+  "prio": 1,
+  "depende": []
+ },
+ "bdfa168bbc": {
+  "prio": 1,
+  "depende": [],
+  "humano": true
+ },
+ "4923d18170": {
+  "prio": 2,
+  "depende": []
+ },
+ "ad415775b0": {
+  "prio": 4,
+  "depende": [],
+  "humano": true
+ },
+ "fe0b6538f2": {
+  "prio": 5,
+  "depende": [],
+  "humano": true
+ },
+ "ac3ba04cd1": {
+  "prio": 7,
+  "depende": [
+   "bdfa168bbc"
+  ],
+  "humano": true
+ },
+ "bba46f4f97": {
+  "prio": 1,
+  "depende": []
+ },
+ "3348c5dbd3": {
+  "prio": 2,
+  "depende": [
+   "bba46f4f97"
+  ]
+ }
+}

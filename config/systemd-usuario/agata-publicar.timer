@@ -1,0 +1,9 @@
+[Unit]
+Description=Ágata — publicação em lote diária (decisão do Humano, 17/12/2026, opção B)
+
+[Timer]
+OnCalendar=*-*-* 04:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

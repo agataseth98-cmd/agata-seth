@@ -1,0 +1,3 @@
+# Arquivos UNICOS (sem URL nem origem para baixar de novo) que o backup no HD precisa levar. Um caminho por linha ('~' = HOME).
+# Decisao do Humano, chat, 17/12/2026. Lido por scripts/backup_unicos.sh. Adicione aqui so o que a auditoria de espaco classificar como U.
+~/.local/share/agata/unicos

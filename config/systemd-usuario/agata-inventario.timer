@@ -1,0 +1,10 @@
+[Unit]
+Description=Ágata — inventário de recursos a cada 15 min (decisão do Humano, 17/12/2026)
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=15min
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Agata -- dispara o treino da voz da Agata uma vez, 16/10/2026 00:30 (reagendado, MEMÓRIAS (715))
+
+[Timer]
+OnCalendar=2026-10-16 00:30:00
+# Sem Persistent: se a Máquina estiver desligada às 00:30, não roda atrasado no meio do dia.
+Persistent=false
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

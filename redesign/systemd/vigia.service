@@ -1,0 +1,21 @@
+[Unit]
+Description=Agata -- vigia unico do Correio: decide quem acordar (regra mecanica, LLM local nos ambiguos) e grava a fila de avisos
+After=painel-operacional.service ollama.service
+PartOf=agata.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/agata/scripts/vigia.py --loop
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+ReadOnlyPaths=%h/agata
+ReadWritePaths=%h/.local/share/agata
+
+[Install]
+WantedBy=agata.target

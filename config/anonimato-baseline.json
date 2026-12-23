@@ -1,0 +1,15 @@
+{
+ "_nota": "Baseline de ocorrencias do login da maquina em caminhos/comentarios (17/12/2026, aceitas pelo Humano ao escolher a opcao B do push em lote). O portao de publicacao bloqueia so ocorrencia NOVA acima destes numeros. Nao contem nomes.",
+ "contagens": {
+  ".agents/skills/agata-aplicar-proposta/SKILL.md": 7,
+  ".agents/skills/agata-hardware/SKILL.md": 1,
+  "redesign/republica/FRAQUEZAS.md": 2,
+  "scripts/painel_estado.py": 1,
+  "scripts/portao_lote.py": 1,
+  "scripts/test_agata_run.py": 1,
+  "scripts/checar-sudoers-root.sh": 2,
+  "scripts/perimetro.sh": 1,
+  "scripts/sincronizar-estado.sh": 2,
+  "scripts/perimetro-sombra-referencia.sh": 1
+ }
+}

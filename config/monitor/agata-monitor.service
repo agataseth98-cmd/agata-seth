@@ -1,0 +1,30 @@
+[Unit]
+Description=Agata Monitor — coleta discreta de métricas do sistema (JSON-first)
+Documentation=https://github.com/o Humano/agata
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=AGATA_MONITOR_CONFIG=%h/.config/agata/monitor/agata.json
+ExecStart=%h/.config/agata/monitor/refresh.sh
+WorkingDirectory=%h
+Nice=19
+CPULimit=1%
+MemoryLimit=50M
+Restart=always
+RestartSec=30
+StandardOutput=append:%h/.cache/agata/monitor/monitor.log
+StandardError=append:%h/.cache/agata/monitor/monitor.log
+# Hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.cache/agata/monitor %h/.config/agata/monitor
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=default.target

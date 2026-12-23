@@ -1,0 +1,12 @@
+[Unit]
+Description=Preservação local das memórias do Agata na Alexandria
+
+[Service]
+Type=oneshot
+UMask=0077
+NoNewPrivileges=yes
+SystemCallArchitectures=native
+SystemCallFilter=~@network-io
+SystemCallErrorNumber=EPERM
+ExecStartPre=/usr/bin/python3 -I %h/.local/share/agata/nova-versao/alexandria/memoria-local/guardar.py --testar-rede
+ExecStart=/usr/bin/python3 -I %h/.local/share/agata/nova-versao/alexandria/memoria-local/guardar.py

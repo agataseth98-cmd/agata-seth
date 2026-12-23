@@ -1,0 +1,31 @@
+[Unit]
+Description=Agata -- Piper TTS (voz pt-BR local, shim OpenAI-compat, :8890) -- MEMÓRIAS (387)
+Documentation=file:///home/USUARIO/agata/redesign/router/tts_piper.py
+# Membro do agata.target desde 18/10/2026: depois da queda de energia desse dia a voz
+# nao voltou sozinha; o Humano decidiu que ela sobe no boot.
+PartOf=agata.target
+
+[Service]
+Type=simple
+Environment=PIPER_TTS_HOST=127.0.0.1
+Environment=PIPER_TTS_PORT=8890
+ExecStart=/usr/bin/python3 %h/agata/redesign/router/tts_piper.py
+Restart=on-failure
+RestartSec=3
+Nice=5
+# Baseline de hardening (item 6 do plano de mitigação da auditoria do
+# Marcos, MEMÓRIAS (437)) -- só lê o modelo de voz em redesign/router/
+# tts-piper/voices/ e responde áudio por socket; não escreve em disco.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+ReadOnlyPaths=%h/agata
+
+# Sobe com o agata.target no boot (18/10/2026, decisão do Humano). O atalho da Seth
+# (redesign/systemd/seth) continua dando `start` (inofensivo se já estiver de pé).
+# CPU only: RTF ~0,13, zero VRAM, nao briga com o cerebro local da Seth.
+[Install]
+WantedBy=agata.target

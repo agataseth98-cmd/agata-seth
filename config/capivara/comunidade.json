@@ -1,0 +1,279 @@
+{
+ "schema_version": 1,
+ "metodo": "(provisória; piso e peso são decisão do Humano): por MÉTRICA, min-max sobre os modelos medidos, mapeado a\n[0.4, 1.0]; métrica com menos de 3 modelos não entra. Nota do tipo = média das métricas do tipo. `json` = média de\nferramenta e conversa; `contexto` = conversa (ambos marcados \"derivado\").",
+ "modelos": {
+  "nvidia/moonshotai/kimi-k3.1-pro": {
+   "qualidade_conversa": {
+    "valor": 1.0,
+    "fontes": [
+     {
+      "metrica": "Artificial Analysis Intelligence Index",
+      "bruto": 47.0,
+      "escala": "índice AA 0-100",
+      "score": 1.0,
+      "fonte_url": "https://artificialanalysis.ai/leaderboards/models",
+      "data": "2026-12-15",
+      "janela": 1000000
+     }
+    ]
+   },
+   "qualidade_contexto": {
+    "valor": 1.0,
+    "derivado": "conversa"
+   },
+   "janela": 1000000
+  },
+  "nvidia/stepfun-ai/step-5-preview": {
+   "qualidade_conversa": {
+    "valor": 0.905,
+    "fontes": [
+     {
+      "metrica": "Artificial Analysis Intelligence Index",
+      "bruto": 40.0,
+      "escala": "índice AA 0-100",
+      "score": 0.905,
+      "fonte_url": "https://artificialanalysis.ai/leaderboards/models",
+      "data": "2026-12-15",
+      "janela": 1000000
+     }
+    ]
+   },
+   "qualidade_contexto": {
+    "valor": 0.905,
+    "derivado": "conversa"
+   },
+   "janela": 1000000
+  },
+  "nvidia/thinkingmachines/inkling-2-small": {
+   "qualidade_conversa": {
+    "valor": 0.782,
+    "fontes": [
+     {
+      "metrica": "Artificial Analysis Intelligence Index",
+      "bruto": 31.0,
+      "escala": "índice AA 0-100",
+      "score": 0.782,
+      "fonte_url": "https://artificialanalysis.ai/leaderboards/models",
+      "data": "2026-12-15",
+      "janela": 1000000
+     }
+    ]
+   },
+   "qualidade_contexto": {
+    "valor": 0.782,
+    "derivado": "conversa"
+   },
+   "janela": 1000000
+  },
+  "nvidia/minimaxai/minimax-m3.1-flash": {
+   "qualidade_conversa": {
+    "valor": 0.755,
+    "fontes": [
+     {
+      "metrica": "Artificial Analysis Intelligence Index",
+      "bruto": 29.0,
+      "escala": "índice AA 0-100",
+      "score": 0.755,
+      "fonte_url": "https://artificialanalysis.ai/leaderboards/models",
+      "data": "2026-12-15",
+      "janela": 1000000
+     }
+    ]
+   },
+   "qualidade_contexto": {
+    "valor": 0.755,
+    "derivado": "conversa"
+   },
+   "janela": 1000000
+  },
+  "nvidia/z-ai/glm-5.3-flash": {
+   "qualidade_conversa": {
+    "valor": 0.741,
+    "fontes": [
+     {
+      "metrica": "Artificial Analysis Intelligence Index",
+      "bruto": 28.0,
+      "escala": "índice AA 0-100",
+      "score": 0.741,
+      "fonte_url": "https://artificialanalysis.ai/leaderboards/models",
+      "data": "2026-12-15",
+      "janela": 1000000
+     }
+    ]
+   },
+   "qualidade_contexto": {
+    "valor": 0.741,
+    "derivado": "conversa"
+   },
+   "janela": 1000000
+  },
+  "nvidia/qwen/qwen4-35b-a3b": {
+   "qualidade_conversa": {
+    "valor": 0.7,
+    "fontes": [
+     {
+      "metrica": "Artificial Analysis Intelligence Index",
+      "bruto": 25.0,
+      "escala": "índice AA 0-100",
+      "score": 0.7,
+      "fonte_url": "https://artificialanalysis.ai/leaderboards/models",
+      "data": "2026-12-15",
+      "janela": 984000
+     }
+    ]
+   },
+   "qualidade_contexto": {
+    "valor": 0.7,
+    "derivado": "conversa"
+   },
+   "janela": 984000
+  },
+  "nvidia/thinkingmachines/inkling-2-mini": {
+   "qualidade_conversa": {
+    "valor": 0.632,
+    "fontes": [
+     {
+      "metrica": "Artificial Analysis Intelligence Index",
+      "bruto": 20.0,
+      "escala": "índice AA 0-100",
+      "score": 0.632,
+      "fonte_url": "https://artificialanalysis.ai/leaderboards/models",
+      "data": "2026-12-15",
+      "janela": 1000000
+     }
+    ]
+   },
+   "qualidade_contexto": {
+    "valor": 0.632,
+    "derivado": "conversa"
+   },
+   "janela": 1000000
+  },
+  "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b": {
+   "qualidade_conversa": {
+    "valor": 0.55,
+    "fontes": [
+     {
+      "metrica": "Artificial Analysis Intelligence Index",
+      "bruto": 14.0,
+      "escala": "índice AA 0-100",
+      "score": 0.55,
+      "fonte_url": "https://artificialanalysis.ai/leaderboards/models",
+      "data": "2026-12-15",
+      "janela": 1000000
+     }
+    ]
+   },
+   "qualidade_contexto": {
+    "valor": 0.55,
+    "derivado": "conversa"
+   },
+   "janela": 1000000
+  },
+  "nvidia/nvidia/nemotron-3-ultra-550b-a55b": {
+   "qualidade_conversa": {
+    "valor": 0.523,
+    "fontes": [
+     {
+      "metrica": "Artificial Analysis Intelligence Index",
+      "bruto": 12.0,
+      "escala": "índice AA 0-100",
+      "score": 0.523,
+      "fonte_url": "https://artificialanalysis.ai/leaderboards/models",
+      "data": "2026-12-15",
+      "janela": 262000
+     }
+    ]
+   },
+   "qualidade_contexto": {
+    "valor": 0.523,
+    "derivado": "conversa"
+   },
+   "janela": 262000
+  },
+  "gemini/gemini-3.5-flash-lite": {
+   "qualidade_conversa": {
+    "valor": 0.523,
+    "fontes": [
+     {
+      "metrica": "Artificial Analysis Intelligence Index",
+      "bruto": 12.0,
+      "escala": "índice AA 0-100",
+      "score": 0.523,
+      "fonte_url": "https://artificialanalysis.ai/leaderboards/models",
+      "data": "2026-12-15",
+      "janela": 1000000
+     }
+    ]
+   },
+   "qualidade_contexto": {
+    "valor": 0.523,
+    "derivado": "conversa"
+   },
+   "janela": 1000000
+  },
+  "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": {
+   "qualidade_conversa": {
+    "valor": 0.441,
+    "fontes": [
+     {
+      "metrica": "Artificial Analysis Intelligence Index",
+      "bruto": 6.0,
+      "escala": "índice AA 0-100",
+      "score": 0.441,
+      "fonte_url": "https://artificialanalysis.ai/leaderboards/models",
+      "data": "2026-12-15",
+      "janela": 1000000
+     }
+    ]
+   },
+   "qualidade_contexto": {
+    "valor": 0.441,
+    "derivado": "conversa"
+   },
+   "janela": 1000000
+  },
+  "nvidia/openai/gpt-oss-120b": {
+   "qualidade_conversa": {
+    "valor": 0.414,
+    "fontes": [
+     {
+      "metrica": "Artificial Analysis Intelligence Index",
+      "bruto": 4.0,
+      "escala": "índice AA 0-100",
+      "score": 0.414,
+      "fonte_url": "https://artificialanalysis.ai/leaderboards/models",
+      "data": "2026-12-15",
+      "janela": 131000
+     }
+    ]
+   },
+   "qualidade_contexto": {
+    "valor": 0.414,
+    "derivado": "conversa"
+   },
+   "janela": 131000
+  },
+  "openrouter/cohere/north-mini-code:free": {
+   "qualidade_conversa": {
+    "valor": 0.4,
+    "fontes": [
+     {
+      "metrica": "Artificial Analysis Intelligence Index",
+      "bruto": 3.0,
+      "escala": "índice AA 0-100",
+      "score": 0.4,
+      "fonte_url": "https://artificialanalysis.ai/leaderboards/models",
+      "data": "2026-12-15",
+      "janela": 256000
+     }
+    ]
+   },
+   "qualidade_contexto": {
+    "valor": 0.4,
+    "derivado": "conversa"
+   },
+   "janela": 256000
+  }
+ }
+}

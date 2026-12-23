@@ -1,0 +1,11 @@
+[Unit]
+Description=Agata -- voz da Agata: dataset + treino do piper (madrugada de 16/10/2026, MEMÓRIAS (685), (715))
+# Roda uma vez. Fora do repo; não toca serviço nenhum. Ver ~/.local/share/agata-voz/noite.sh
+# 15/10: a 1ª tentativa morreu às 00:34 com a suspensão por inatividade do KDE (MEMÓRIAS (715)).
+# systemd-inhibit segura sleep e idle enquanto o script roda.
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemd-inhibit --what=sleep:idle --who=agata-voz-noite --why="treino da voz da Agata" --mode=block /bin/bash %h/.local/share/agata-voz/noite.sh
+TimeoutStartSec=8h
+Nice=5

@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "description": "Seleção manual de modelo unificada (Seth + agata-code = Agata)",
+  "selected_model": null,
+  "selected_provider": null,
+  "selection_mode": "auto",
+  "manual_override": false,
+  "preferences": {
+    "prefer_local": true,
+    "fallback_to_nvidia": true,
+    "fallback_to_openrouter": true,
+    "max_cost_per_1k_tokens": 0.01
+  },
+  "history": [
+    {
+      "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "nvidia",
+      "timestamp": "2026-12-08T13:00:55.190120"
+    },
+    {
+      "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "nvidia",
+      "timestamp": "2026-12-08T13:03:00.784848"
+    },
+    {
+      "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "nvidia",
+      "timestamp": "2026-12-08T13:38:22.331281"
+    },
+    {
+      "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "nvidia",
+      "timestamp": "2026-12-08T13:57:37.094419"
+    },
+    {
+      "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "nvidia",
+      "timestamp": "2026-12-08T14:02:32.782161"
+    },
+    {
+      "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "nvidia",
+      "timestamp": "2026-12-08T14:06:29.275954"
+    },
+    {
+      "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "nvidia",
+      "timestamp": "2026-12-08T14:16:10.207191"
+    },
+    {
+      "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "nvidia",
+      "timestamp": "2026-12-08T14:41:46.900475"
+    },
+    {
+      "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "nvidia",
+      "timestamp": "2026-12-08T16:06:22.027414"
+    },
+    {
+      "modelo": "nvidia/nemotron-3-ultra-550b-a55b",
+      "provider": "nvidia",
+      "timestamp": "2026-12-08T18:07:45.227566"
+    }
+  ]
+}

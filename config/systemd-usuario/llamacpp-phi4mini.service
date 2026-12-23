@@ -1,0 +1,11 @@
+[Unit]
+Description=llama.cpp local -- Phi-4-mini (leve/rapido, denso 3.8B)
+Documentation=file:///home/USUARIO/agata/redesign/router/llamacpp.md
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/llama-server -m %h/.cache/agata/models/Phi-4-mini-instruct-Q4_K_M.gguf -ngl 999 --host 127.0.0.1 --port 20145 -c 8192 --alias phi-4-mini --no-webui
+Restart=on-failure
+RestartSec=3
+Nice=5

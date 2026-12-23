@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Liga a Seth (atalho "Seth"). Sobe a espinha inteira (agata.target), o gateway,
+# a voz, o painel, o Obsidian e as vigias da Equipe. Depois abre o navegador do sistema
+# (Chromium, perfil "Sistema Agata") só com as abas que faltam.
+# O LibreChat saiu deste atalho em 07/11/2026: o Humano excluiu os contêineres e os volumes.
+# Este atalho não sobe o LibreChat e não copia nada para ~/librechat.
+# Contraparte: `seth-parar`, que desliga tudo. O MoE :20129 continua sob demanda.
+# Fonte versionada: ~/agata/redesign/systemd/seth
+set -e
+DIARIO=~/.cache/agata/sincronia/eventos.log
+mkdir -p "$(dirname "$DIARIO")" 2>/dev/null || true
+echo "$(TZ=America/Sao_Paulo date +%H:%M) SETH subindo (atalho seth)" >> "$DIARIO" 2>/dev/null || true
+notify-send -a Seth "Seth" "subindo..." 2>/dev/null || true
+systemctl --user start agata.target 2>/dev/null || true
+systemctl --user start seth-gateway.service seth-escriba.service seth-verificador.service
+systemctl --user start painel-operacional.service 2>/dev/null || true
+# Obsidian não sobe aqui: abre pelo painel, quando você pedir.
+# Skills novas (05/09/2026) -- MCP sob demanda: ponte Discord (:20135) e
+# navegador Playwright+Brave (:20136). Sobem junto com a Seth. O LibreChat, que os
+# consumia, foi excluído em 07/11/2026.
+systemctl --user start discord-mcp.service navegador-mcp.service 2>/dev/null || true
+# Voz: Piper pt-BR (shim OpenAI-compat :8890, MEMÓRIAS (387)). Kokoro (:8880)
+# fica de pe pra ingles -- ver comentario no librechat.yaml.
+systemctl --user start piper-tts.service 2>/dev/null || true
+# Vigias da Equipe (Claude e Codex): sobem com a Seth e param com ela.
+# Membros listados em config/equipe-ausentes.txt (um por linha) ficam sem vigia: offline até ordem do Humano.
+_ausentes=~/agata/config/equipe-ausentes.txt
+for _m in claude codex; do
+  grep -qx "$_m" "$_ausentes" 2>/dev/null || systemctl --user start "agata-vigia@$_m.service" 2>/dev/null || true
+done
+# Navegador do sistema: Chromium, perfil "Sistema Agata" (Profile 1 do Chromium).
+# Se ele já estiver aberto, só entram as abas que faltam (nada duplicado).
+# Ao abrir do zero, o Chromium volta com as abas da última vez (Continuar de onde parou).
+AGATA_NAVEGADOR=${AGATA_NAVEGADOR:-chromium}
+AGATA_PERFIL="Profile 1"
+PAINEL=http://127.0.0.1:20146
+_chromium_aberto() {
+  local _l _p
+  _l=$(readlink "$HOME/.config/chromium/SingletonLock" 2>/dev/null) || return 1
+  _p=${_l##*-}
+  [ -n "$_p" ] && kill -0 "$_p" 2>/dev/null
+}
+# Modo programa: o painel abre como janela de aplicativo (sem barra de endereço).
+# As janelas dos modelos não abrem aqui: abrem pelo painel, quando você clica.
+if ! _chromium_aberto; then
+  setsid "$AGATA_NAVEGADOR" --profile-directory="$AGATA_PERFIL" --no-first-run --app="$PAINEL/prototipo" >/dev/null 2>&1 &
+  # Dá tempo para a janela do painel aparecer e para a extensão do Conselho avisar o painel.
+  sleep 25
+fi
+
+# Notificação por componente (Humano, 06/11/2026: "deve ter notificação em todos").
+_notifica_unidades() {
+  local _u _st
+  for _u in "$@"; do
+    _st=$(systemctl --user is-active "$_u" 2>/dev/null || true)
+    notify-send -a Seth "$_u" "${_st:-desconhecido}" 2>/dev/null || true
+  done
+}
+_notifica_unidades seth-gateway.service seth-escriba.service seth-verificador.service painel-operacional.service piper-tts.service discord-mcp.service navegador-mcp.service ouvido-agata.service omniroute.service omniroute-sanitizer.service openvino-embeddings.service openvino-whisper.service laya-roteador.service ollaya.service obsidian-ro-proxy.service
+notify-send -a Seth "Seth" "pronta: painel do Agata aberto" 2>/dev/null || true

@@ -1,0 +1,15 @@
+[Unit]
+Description=Agata -- sombra do LLM local no vigia: mede a concordancia com a regra, so mede (NAO instalada; o Humano liga)
+After=painel-operacional.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/agata/scripts/vigia_sombra.py acumular
+TimeoutStartSec=300
+MemoryMax=1G
+Nice=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadOnlyPaths=%h/agata
+ReadWritePaths=%h/.local/share/agata

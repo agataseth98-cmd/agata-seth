@@ -1,0 +1,68 @@
+# Ideias do Humano entregues pela Seth (recado 2148, 17/12/2026)
+
+## Ideia 1, IDENTIFICADA (recado 2151: a Seth ouviu o video; eu NAO ouvi): Reverse API Engineer
+Titulo do short: "Esse Projeto Faz Qualquer Site Virar API" (canal afCodeHub, 4/12/2026). Fonte conferida por mim hoje: repositorio `kalil0321/reverse-api-engineer` (GitHub, API publica e README lido): licenca MIT, Python, criado em 23/12/2025, ultimo push 14/12/2026, 5859 estrelas, 12 issues abertas. O codigo NAO foi lido; nada instalado ou baixado alem do README.
+**O que faz (README):** voce da um site e um objetivo; um navegador (guiado por voce ou por um agente) visita o site; o trafego e capturado em HAR; um modelo configurado le o trafego e escreve um cliente de API (Python, JS, TS, Go e outros). Modos: `manual`, `agent` (Playwright MCP, Chrome DevTools MCP ou Vercel agent-browser) e `engineer` (reexecuta sobre captura). Instala por `uv tool install` ou `pip`; o agente de codigo chama o CLI por uma skill. Ressalvas do proprio README: o codigo gerado roda localmente, revise antes de executar; sites com deteccao de bot podem bloquear.
+**O que o Agata ja tem para ler site sem API:** navegador do sistema (`agata-navegador`: buscar_web, navegar, ler_pagina, clicar, preencher, screenshot) com a Humano acompanhando (HITL), e a guarda de egresso (`redesign/rust/egress`, valida destino). Falta: captura de trafego (HAR) e geracao de cliente. Ler pagina nao e o mesmo que descobrir o endpoint por tras dela.
+**Riscos que pesam contra adotar como esta:**
+1. HAR contem cookies, tokens e cabecalhos de autorizacao. No modo `chrome-mcp` (o padrao de configuracao nova) ele dirige o seu Chrome REAL com as sessoes abertas. Isso entrega segredo de login a um modelo; com modelo de nuvem ele sai da Maquina, contra "segredo nunca sai".
+2. Site com login e termos de uso de terceiros: automatizar o acesso pode violar os termos; nao e decisao do modelo (cautela pedida pela Seth).
+3. Contornar bloqueio de bot nao e permitido pelo Agata; o README admite que o site pode bloquear.
+4. Executa codigo gerado pelo modelo na Maquina.
+5. Projeto jovem (menos de 1 ano), codigo nao lido, dependencias via `npx` (cadeia de suprimento).
+**Recomendacao (proposta, decisao do Humano):** NAO instalar agora. Se o Humano quiser testar: (a) so o modo `auto` (Playwright, navegador limpo, sem a sessao dele), (b) num site seu ou publico sem login e com termos que permitam, (c) modelo LOCAL (Ollama via OpenCode, que o README suporta) para o HAR nao sair da Maquina, (d) dentro da jaula, com a rede liberada so para o site-alvo, (e) revisar o codigo gerado antes de rodar. Antes disso, ler o codigo do repositorio (nao feito). A ideia aproveitavel sem instalar: a skill do agente de navegador poderia, sob HITL, salvar o HAR de uma navegacao e pedir ao modelo local que escreva o cliente; so em site proprio.
+Item de fila: `melhoria:ideia-site-vira-api` (dono: Humano decide se testa). Skill dona: `agata-time-inovacao`.
+
+## Ideia 2, ASSIMILADA (video "Vibe coder ou engenheiro? 'Claude Code, claro' nao e resposta", canal Douglas Mac Cord; conteudo conforme o resumo da Seth, o video eu nao li)
+Tese: conhecer o nome da ferramenta nao e saber o que roda embaixo; quem controla a IA e o engenheiro. Item a item contra o Agata (verificado no repo hoje):
+
+| # | Pratica do video | No Agata | Situacao | Skill dona |
+|---|---|---|---|---|
+| 1 | Decidir a stack antes, em documento de arquitetura | SDD: spec.md/decision.md/brainstorm.md por componente; PROJETO.md; CI `sdd.yml` exige ancora | JA E PROCEDIMENTO | `agata-spec` |
+| 2 | Skills de design com identidade | `design-taste-frontend`, estilo Agata (ESTILO.md), reversa-design-system | JA E PROCEDIMENTO | `design-taste-frontend` |
+| 3 | Documentacao ATUAL entregue ao agente via MCP | Nao ha MCP de documentacao versionada de bibliotecas; hoje: Alexandria (so arquivos do repo) e busca na web sob demanda | LACUNA | `agata-time-inovacao` |
+| 4 | Prompts estruturados | PROMPT_CARREGAMENTO, formato de recibo, JSON nos classificadores | JA E PROCEDIMENTO | `agata-fluxo` |
+| 5 | Agente pergunta antes de decidir | `avisar_humano.py perguntar` + "uma pergunta por vez" (Mapa do Humano), MAS a ordem do Humano e autonomia ate limite duro | JA E PROCEDIMENTO (com tensao declarada: o Humano escolheu decidir e relatar) | `agata-mapear-humano` |
+| 6 | Aprovacao humana para acao destrutiva | P-8 (par assinado) em seguranca/segredo/raiz de confianca, sem sudo, modo automatico nega o destrutivo | JA E PROCEDIMENTO | `agata-aplicar-proposta` |
+| 7 | Testes e revisao em todo PR | Testes e CI sim; REVISAO nao e em todo commit: so P-8 e lote; o resto vai direto por decisao do Humano (04/12 e 09/12) | PARCIAL, DECIDIDO (nao e lacuna) | `agata-revisor` |
+| 8 | Monitor de bugs que abre correcao automatica | vigia + `fila_correcao` registram falha; sessao autonoma gera `.diff`, mas esta FECHADA e nada liga erro a tarefa | LACUNA (depende de reativar a sessao autonoma: decisao do Humano) | `agata-aplicar-proposta` |
+
+Lacunas na fila por dependencia: `melhoria:docs-atuais-via-mcp` (p6, Claude, sem dependencia; FECHA QUANDO: medida de quantas respostas erradas por API desatualizada ocorreram, ou decisao de nao); `melhoria:bug-monitor-auto-correcao` (p6, espera o Humano reativar a sessao autonoma; FECHA QUANDO: erro do journal vira tarefa na fila e a sessao produz `.diff`, com teto USD e PARAR intactos).
+
+## Espelho no contexto do Agata (traducao da Seth, recado 2156; o Humano pediu compreender as ideias dentro do nosso contexto)
+**Ideia 1 (Reverse API Engineer), encaixe:** capacidade de LEITURA onde nao ha API publica, para o Conselho e a Alexandria, e ferramenta do carteiro quando um servico so existe como pagina. Setor: inovacao (`agata-time-inovacao`); nao ha skill propria de "leitura de fonte" (lacuna de nome, nao criei). REGRA de adocao, valida antes de qualquer teste: so dado publico ou conta do proprio Humano com permissao; termos do site respeitados; segredo nunca sai (HAR tem cookie e token: modelo local, jaula, navegador limpo); nada de contornar trava nem login de terceiro; o resultado vira CONECTOR documentado com teste e recibo, nao script solto. Estado: nada instalado; decisao de testar e do Humano (`melhoria:ideia-site-vira-api`).
+
+**Ideia 2, espelho com evidencia, dono e criterio de fechamento** (onde ja somos isso, so registro; onde nao somos, lacuna):
+| Pratica | Ja somos? Evidencia (verificada) | Dono | Fecha quando |
+|---|---|---|---|
+| Arquitetura antes da stack | SIM: SDD (`spec.md`, `decision.md`), CI `.github/workflows/sdd.yml` | `agata-spec` | n/a |
+| Skills com identidade | SIM: `agata-mapear-humano` (a skill que a Seth chamou de acompanhar_humano), `agata-fluxo`, `design-taste-frontend` | cada skill | n/a |
+| Documentacao atual ao agente | PARCIAL: Alexandria (arquivos do repo) e canon sim; MCP formal de docs de bibliotecas NAO | `agata-time-inovacao` | `melhoria:docs-atuais-via-mcp`: medida de erro por API desatualizada, ou decisao de nao |
+| Prompt estruturado | SIM: recado resultado/evidencia/proximo passo (AGENTS.md, Voz comum) e classificadores em JSON | `agata-fluxo` | n/a |
+| Agente pergunta antes de decidir | SIM: `avisar_humano.py perguntar`; Conselho vota o trivial (votacao as cegas de 16/12, recados 1706-1712 na skill `agata-equipe`); decisao maior vai ao Humano | `agata-equipe` | n/a (tensao: o Humano mandou decidir e relatar) |
+| Aprovacao humana no destrutivo | SIM: P-8 (par assinado), sem sudo, `ATIVO`/`PARAR` da sessao autonoma | `agata-aplicar-proposta` | n/a |
+| Teste e revisao em toda mudanca | PARCIAL: testes e CI sim; P-29 AVISO ativo no repo (`2f1b6fed`) mas SEM copia no hook ativo; revisao tipo PR NAO (commit direto por decisao do Humano de 04/12 e 09/12) | `agata-revisor` | `melhoria:revisao-tipo-pr`: o Humano diz se quer revisao independente automatica em commit de prompt/doutrina; hoje o P-29 so avisa |
+| Monitor de bugs que abre correcao | PARCIAL: `fila_correcao` registra falha com contador de ocorrencias e fecha com evidencia; nao ha regra de "tres hits" no codigo (nao verificado o que a Seth quis dizer); NAO abre correcao sozinho | `agata-aplicar-proposta` | `melhoria:bug-monitor-auto-correcao`: erro vira tarefa e a sessao autonoma produz `.diff` (exige o Humano reativar a sessao) |
+
+## Ideia 3, ASSIMILADA (recado 2186): "O SDD morreu? Como eu faço Spec Driven Development hoje", Pedro Nauck, 8/12/2026
+Titulo e canal conferidos por oEmbed publico do YouTube (https://www.youtube.com/watch?v=LlawoFQzTkk); o conteudo e o resumo da Seth, NAO assisti nem li transcricao. Tese (pelo resumo): SDD evoluiu; tres premissas (contexto, previsibilidade, paralelismo); previsibilidade vem de perguntas de clarificacao antes de codar; uso seletivo (~30% das tarefas: feature grande, modulo novo); spec.md unica com tests.md, user stories, DX.md e UIUX.md com prototipo; sem tasks: o orquestrador fatia em paralelo entre modelos, worktrees, squash merge, revisao final por outro modelo.
+
+| Pratica | Ja somos? Evidencia (verificada hoje) | Dono | Fecha quando |
+|---|---|---|---|
+| SDD proprio com spec antes do codigo | SIM: `spec.md` + `acceptance.json` + `brainstorm.md` + `decision.md` por componente (ex.: `redesign/sdd_flow/spec/`), gates mecanicos e ancora (`anchor.py`, CI `sdd.yml`); papel `agata-spec` (`.claude/agents/agata-spec.md`); regra "spec com acceptance.json antes do codigo" para mudanca de comportamento (`agata-aplicar-proposta`) | `agata-spec` | n/a |
+| Criterio de quando SDD vale e quando e excesso | NAO: a regra vale para TODA mudanca de comportamento; na pratica scripts pequenos vao direto (decisao do Humano 04/12 e 09/12) sem criterio escrito | `agata-fluxo` | `melhoria:sdd-criterio-quando-vale`: criterio escrito (tamanho, novo modulo, risco) e medido em uma amostra dos ultimos commits |
+| Perguntas de clarificacao antes de codar | PARCIAL: `reversa-clarify` existe (terceiros) e "uma pergunta por vez" ao Humano (`agata-mapear-humano`); nao e passo obrigatorio do fluxo | `agata-fluxo` | junto do criterio acima: dizer em que tamanho a clarificacao e obrigatoria |
+| Spec com tests.md e DX.md separados em feature grande | PARCIAL: os testes ja sao o `acceptance.json` (comando por criterio); NAO ha DX.md (simplicidade da interface CLI/API/SDK) | `agata-spec` | `melhoria:sdd-spec-feature-grande`: gabarito de spec grande com DX.md e 1 uso real |
+| UIUX com prototipo antes de codar painel | NAO verificado como regra; ha `design-taste-frontend` e skill `agata-painel`; prototipo antes do codigo nao esta escrito | `agata-painel` | `melhoria:uiux-prototipo-antes-painel`: regra + 1 painel feito assim |
+| Orquestrador fatia em paralelo, sem tasks | PARCIAL: "o mais caro orquestra, os mais baratos executam" (AGENTS.md) e lote por worktree; nao ha criterio de quando fatiar em vez de listar tasks | `agata-fluxo` | `melhoria:sdd-fatias-paralelas`: criterio + 1 lote medido |
+| Worktrees | SIM: lote em `.claude/worktrees/<nome>` (`agata-fluxo`) | `agata-fluxo` | n/a |
+| Squash merge | NAO e nosso: commit direto por decisao do Humano (04/12, 09/12) | n/a | nao e lacuna |
+| Revisao final por outro modelo | SIM: quem implementa nao revisa (`agata-fluxo`, `agata-revisor`); Codex so na revisao final | `agata-revisor` | n/a |
+Ordem de dependencia: o criterio (1) vem antes dos outros tres.
+
+## Ideia 4, NA FILA (recado 2199): "Stop Vibe Coding (Do This Instead)", Luuk Alleman
+Titulo e canal conferidos por oEmbed publico (https://www.youtube.com/watch?v=qVajpj_1eDQ; o titulo em ingles difere do 'Pare de programar com base em vibracoes' do recado, que e traducao da Seth); conteudo = resumo da Seth, NAO assisti. Tese: trocar vibe coding por engenharia agentica; ser diretor e nao prompter; 3 habitos: (1) definir o resultado em duas frases antes de promptar, (2) uma tarefa verificavel por vez, (3) revisar e testar antes de avancar.
+Pedido (relatado pela Seth como ordem do Humano; nao confirmado no chat): o sistema entrevistar o Humano e ajudar a se aprimorar a cada passo; vira procedimento na skill de acompanhar o Humano (`agata-mapear-humano`): a cada frente grande, perguntar o resultado em duas frases, quebrar em passo verificavel, mostrar prova, registrar o aprendizado do Humano e do sistema; perguntas curtas, uma por vez, sem interrogatorio; na melhor hora, nao agora.
+Espelho (verificado em `agata-mapear-humano/SKILL.md`): JA SOMOS: mapa com fonte (comunicacao, ritmo, decisoes com porque, correcoes), "uma pergunta por vez", evidencia antes de afirmacao, atualizacao continua por cache do Conselho; habitos 2 e 3 = lote e gabarito (`agata-fluxo`). NAO SOMOS: a skill MAPEIA o que o Humano ja disse; nao ha entrevista ativa nem o passo "resultado em duas frases" no inicio de frente grande, nem registro do aprendizado DO SISTEMA sobre como ajudar o Humano a evoluir.
+Tensoes a decidir antes de implementar: (a) o Humano mandou decidir e relatar sem perguntar o obvio (memoria de conduta); entrevista so em FRENTE GRANDE (definida pelo criterio de SDD, `sdd_criterio.py`), nunca no obvio; (b) a regra inegociavel de nao registrar saude, financas e localizacao vale na entrevista; (c) "ajudar a se aprimorar" nao pode virar bajulacao nem manipulacao (regra da propria skill).
+Item de fila: `melhoria:entrevista-resultado-duas-frases` (dono Claude, skill `agata-mapear-humano`; depende do criterio de SDD, ja fechado, e vem depois das 3 lacunas de SDD; FECHA QUANDO: passo escrito na skill, 1 frente grande real conduzida assim com o Humano, e medida de quantas perguntas foram feitas (teto: 3 por frente) e se ele considerou util; precisa da confirmacao do Humano NO CHAT antes de mudar a skill).

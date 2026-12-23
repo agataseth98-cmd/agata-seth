@@ -1,0 +1,6 @@
+[Unit]
+Description=Ágata — Capivara atualiza as medidas da comunidade (Artificial Analysis, tabela pública)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I %h/agata/scripts/capivara_comunidade.py --baixar-aa --bruto %h/.local/share/agata/capivara/comunidade-bruto.jsonl --saida %h/.local/share/agata/capivara/comunidade.json --registro %h/.local/share/agata/capivara/capacidades.json

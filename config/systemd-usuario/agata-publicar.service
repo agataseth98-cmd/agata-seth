@@ -1,0 +1,7 @@
+[Unit]
+Description=Ágata — publicação em lote da main para o GitHub (só fast-forward, só se os portões passarem; ver scripts/publicar.py)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I %h/agata/scripts/publicar.py --executar
+TimeoutStartSec=2100

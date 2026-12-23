@@ -1,0 +1,11 @@
+[Unit]
+Description=llama.cpp local -- gpt-oss-20b (agentic/tool-use)
+Documentation=file:///home/USUARIO/agata/redesign/router/llamacpp.md
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/llama-server -m %h/.cache/agata/models/gpt-oss-20b-MXFP4.gguf -ngl 999 --n-cpu-moe 20 --host 127.0.0.1 --port 20144 -c 8192 --alias gpt-oss-20b --no-webui
+Restart=on-failure
+RestartSec=3
+Nice=5

@@ -1,0 +1,4 @@
+[
+ {"arquivo": "scripts/vigia.py", "padrao": "prompt_destino|\"role\": \"system\"", "gabarito": "scripts/vigia_sombra.py", "nota": "classificador de destino do vigia"},
+ {"arquivo": "redesign/router/seth_gateway.py", "padrao": "doutrina_montada|DOUTRINA", "gabarito": "scripts/gabarito_injecao.py", "nota": "doutrina da Seth; o gabarito mede so a obediencia a ordem dentro de dado"}
+]

@@ -1,0 +1,14 @@
+[Unit]
+Description=Curva térmica do Console Predator
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/python3 %h/predator-console/fan-curve.py
+ExecStopPost=/usr/bin/python3 %h/predator-console/fan-curve.py restore
+WatchdogSec=15
+TimeoutStopSec=70
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

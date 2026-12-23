@@ -1,0 +1,11 @@
+[Unit]
+Description=Ágata — timer diário do treino do Laya (verifica pré-requisitos e treina se houver 20+ exemplos novos)
+Requires=agata-laya-treino.service
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=30m
+
+[Install]
+WantedBy=timers.target

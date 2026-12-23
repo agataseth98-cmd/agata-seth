@@ -1,0 +1,146 @@
+[
+  {
+    "criterion": "segredo plantado no conteúdo recusa a exportação e não grava arquivo",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/passaporte/tests/test_passaporte.py::SegurancaTests::test_exportar_recusa_segredo_sem_gravar"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "dado pessoal da lista privada recusa a exportação",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/passaporte/tests/test_passaporte.py::SegurancaTests::test_exportar_recusa_dado_pessoal"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "sanitizador que não carrega os padrões fecha a exportação",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/passaporte/tests/test_passaporte.py::SegurancaTests::test_sanitizador_indisponivel_fecha_exportacao"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "o relatório de recusa mostra rótulo e posição, nunca o trecho achado",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/passaporte/tests/test_passaporte.py::SegurancaTests::test_relatorio_de_recusa_nao_ecoa_segredo"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "o script nunca abre ~/.config/agata/.env",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/passaporte/tests/test_passaporte.py::SegurancaTests::test_nunca_abre_env"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "o arquivo exportado não contém texto de canon nem de cache",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/passaporte/tests/test_passaporte.py::ExportarTests::test_exportar_so_hash_sem_texto_de_canon_nem_cache"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "o sha256 de cada item do canon confere com o arquivo",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/passaporte/tests/test_passaporte.py::ExportarTests::test_manifesto_sha256_confere_com_arquivo"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "arquivo de canon ausente vira lacuna declarada, nunca pulo silencioso",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/passaporte/tests/test_passaporte.py::ExportarTests::test_arquivo_ausente_vira_lacuna_declarada"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "a mesma entrada com a mesma data gera bytes idênticos",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/passaporte/tests/test_passaporte.py::ExportarTests::test_exportacao_deterministica"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "cadeia do cache quebrada recusa a exportação com a linha onde quebrou",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/passaporte/tests/test_passaporte.py::ExportarTests::test_cadeia_quebrada_no_cache_reprova_exportacao"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "alterar um byte do arquivo reprova a verificação",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/passaporte/tests/test_passaporte.py::VerificarTests::test_alteracao_de_um_byte_reprova_verificacao"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "canon local diferente aparece como divergente sem falhar a verificação",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/passaporte/tests/test_passaporte.py::VerificarTests::test_canon_divergente_aparece_no_relatorio"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "versão desconhecida é recusada e não adivinhada",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/passaporte/tests/test_passaporte.py::VerificarTests::test_versao_desconhecida_e_recusada"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "importar não altera o canon nem nenhum arquivo do repositório",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/passaporte/tests/test_passaporte.py::RegistroTests::test_importar_nao_altera_canon_nem_repo"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "recibo com --registrar é idempotente pela chave derivada do hash",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/passaporte/tests/test_passaporte.py::RegistroTests::test_registrar_recibo_e_idempotente"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "reverter apagando o arquivo exportado não altera repositório nem cache",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/passaporte/tests/test_passaporte.py::RegistroTests::test_reversao_apagar_arquivo_nao_altera_nada"
+    ],
+    "cwd": null
+  }
+]

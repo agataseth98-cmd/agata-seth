@@ -1,0 +1,8 @@
+[Unit]
+Description=Ágata — inventário de recursos com sondas de função (método oficial de estado, 17/12/2026; alimenta a aba Início do painel)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I %h/agata/scripts/inventario_recursos.py --funcao
+Nice=10
+TimeoutStartSec=300

@@ -1,0 +1,15 @@
+[Unit]
+Description=Proxy de sanitizacao de segredo antes do OmniRoute (Agata P1-02)
+After=omniroute.service
+Wants=omniroute.service
+
+[Service]
+Type=simple
+Environment=OMNIROUTE_UPSTREAM=http://127.0.0.1:20128
+Environment=SANITIZER_BIND=127.0.0.1:20127
+ExecStart=/usr/bin/python3 /home/USUARIO/agata/redesign/router/proxy.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

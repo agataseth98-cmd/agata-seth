@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# P-29 (aviso, nunca barra): prompt mudado sem 'gabarito: X/N' na mensagem. Ver scripts/portao_avaliacao.py.
+python3 -I "$(git rev-parse --show-toplevel)/scripts/portao_avaliacao.py" avisar "$1" || true
+exit 0

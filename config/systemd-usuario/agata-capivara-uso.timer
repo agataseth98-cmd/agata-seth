@@ -1,0 +1,9 @@
+[Unit]
+Description=Ágata — Capivara incorpora o uso real, diariamente
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

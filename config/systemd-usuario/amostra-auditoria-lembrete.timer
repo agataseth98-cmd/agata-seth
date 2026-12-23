@@ -1,0 +1,10 @@
+[Unit]
+Description=Agendar o lembrete de encerramento da amostra do verificador
+
+[Timer]
+OnCalendar=2026-11-10 09:00:00
+Persistent=true
+Unit=amostra-auditoria-lembrete.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,32 @@
+{
+ "ligadas": [
+  "agata-monitor.service",
+  "dmemcg-booster-user.service",
+  "predator-console.service",
+  "predator-fan-curve.service",
+  "wireplumber.service",
+  "gnome-keyring-daemon.socket",
+  "laya-roteador.socket",
+  "ollaya.socket",
+  "p11-kit-server.socket",
+  "pipewire-pulse.socket",
+  "pipewire.socket",
+  "speech-dispatcher.socket",
+  "agata-capivara-comunidade.timer",
+  "agata-capivara-uso.timer",
+  "agata-laya-treino.timer",
+  "agata-memoria-local.timer",
+  "arch-update.timer"
+ ],
+ "modelos_ollama": [
+  "lfm3-audio:2b",
+  "lfm3-vl:2b",
+  "qwen3-30b-a3b-64k:latest",
+  "qwen3.5-9b-64k:latest",
+  "nomic-embed-text:latest"
+ ],
+ "bandeiras": [
+  "~/.config/agata/memorias-somente-locais (decisão do Humano, por Máquina)"
+ ],
+ "segredos": "~/.config/agata/.env — copiar à mão, nunca versionar"
+}

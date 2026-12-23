@@ -1,0 +1,119 @@
+{
+  "version": "2.0",
+  "description": "NVIDIA API fallback models + 3rd party models para filas do Agata",
+  "api_base": "https://integrate.api.nvidia.com/v1",
+  "api_key_env": "NVIDIA_API_KEY",
+  "models": {
+    "seth-rapido": [
+      "nvidia/nemotron-3.5-bolt-e4b",
+      "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "google/gemma-3-4b-it",
+      "google/gemma-3-12b-it"
+    ],
+    "seth-livre": [
+      "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "mistralai/mistral-large-4-1t-a52b",
+      "moonshotai/kimi-k3.1-pro",
+      "z-ai/glm-5.3-flash"
+    ],
+    "seth-debug": [
+      "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "bigcode/starcoder2-15b",
+      "poolside/laguna-xs-2.1",
+      "thinkingmachines/inkling-2-small"
+    ],
+    "seth-instrucao": [
+      "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "mistralai/mistral-large-4-1t-a52b"
+    ],
+    "seth-pesado": [
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "mistralai/mistral-large-4-1t-a52b",
+      "moonshotai/kimi-k3.1-pro"
+    ],
+    "seth-codigo": [
+      "nvidia/nemotron-3.5-bolt-e4b",
+      "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "bigcode/starcoder2-15b",
+      "poolside/laguna-xs-2.1",
+      "nvidia/nemotron-3-ultra-550b-a55b"
+    ],
+    "seth-matematica": [
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "moonshotai/kimi-k3.1-pro"
+    ],
+    "seth-ciencia": [
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "moonshotai/kimi-k3.1-pro"
+    ],
+    "seth-agent": [
+      "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "z-ai/glm-5.3-flash",
+      "nvidia/nemotron-3.5-lightning-30b-a3b"
+    ],
+    "seth-terminal": [
+      "nvidia/nemotron-3.5-bolt-e4b",
+      "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "bigcode/starcoder2-15b",
+      "poolside/laguna-xs-2.1"
+    ],
+    "seth-pesquisa": [
+      "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "moonshotai/kimi-k3.1-pro"
+    ],
+    "seth-multilingue": [
+      "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "z-ai/glm-5.3-flash",
+      "mistralai/mistral-large-4-1t-a52b"
+    ],
+    "seth-escrita": [
+      "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "mistralai/mistral-large-4-1t-a52b"
+    ],
+    "seth-roleplay": [
+      "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "google/gemma-3-12b-it",
+      "minimaxai/minimax-m3.1-flash"
+    ],
+    "seth-velocidade": [
+      "nvidia/nemotron-3.5-bolt-e4b",
+      "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "google/gemma-3-4b-it"
+    ],
+    "seth-gpu-only": [
+      "nvidia/nemotron-3.5-bolt-e4b",
+      "google/gemma-3-4b-it",
+      "google/gemma-3-12b-it"
+    ]
+  },
+  "guardrails": {
+    "input": ["nvidia/llama-3.1-nemoguard-8b-topic-control"],
+    "safety": ["nvidia/llama-3.1-nemotron-safety-guard-8b-v3", "nvidia/nemotron-3.5-content-safety"]
+  },
+  "embeddings": {
+    "rag": ["nvidia/embed-qa-4", "nvidia/nv-embedqa-mistral-7b-v2", "snowflake/arctic-embed-l"],
+    "multimodal": ["nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1"]
+  },
+  "vision": {
+    "detector": ["nvidia/ai-synthetic-video-detector"],
+    "physics": ["nvidia/cosmos-reason2-8b"],
+    "vlm_embed": ["nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1"],
+    "clip": ["nvidia/nvclip"]
+  },
+  "translation": ["nvidia/riva-translate-4b-instruct-v2"],
+  "coding_specialists": ["bigcode/starcoder2-15b", "poolside/laguna-xs-2.1"],
+  "pii_detection": ["fastino/gliner2-pii"],
+  "router_candidate": ["perplexity-ai/pplx-decider-v1.3"],
+  "experimental": ["stepfun-ai/step-5-preview", "minimaxai/minimax-m3.1-flash"]
+}

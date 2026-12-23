@@ -1,0 +1,143 @@
+# Ciclo SDD na CI: repete, fora da Máquina, o que o ciclo local confere.
+# Só lê o repositório; não assina, não aplica, não mergeia.
+name: SDD (ciclo mecânico)
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "redesign/sdd_flow/**"
+      - "redesign/review_mesh/**"
+      - "redesign/project_kit/**"
+      - "redesign/evidence_ledger/**"
+      - "redesign/nova_versao/**"
+      - "redesign/confiabilidade/**"
+      - "redesign/rotas/**"
+      - "redesign/mvp_autoaprimoramento/**"
+      - "redesign/alexandria/**"
+      - "redesign/metacognicao/**"
+      - "redesign/corpo/**"
+      - "redesign/conexoes/**"
+      - "redesign/avaliacao/**"
+      - "redesign/sentidos/**"
+      - "redesign/nucleo-desenvolvimento/**"
+      - "redesign/router/sombra_nova_versao.py"
+      - "ferramentas/**"
+      - "scripts/busca_texto.py"
+      - "redesign/painel_operacional/**"
+      - "redesign/obsidian/**"
+      - ".agents/skills/**"
+      - "scripts/medir_*.py"
+      - "scripts/agata_falar.py"
+      - "scripts/gate_spec_sync.py"
+      - "scripts/turno.py"
+      - "scripts/testar_turno.py"
+      - "scripts/testar_agata_doctor.py"
+      - "scripts/auditoria_stop.py"
+      - "scripts/conselho_mecanismos.py"
+      - "scripts/testar_mecanismos.py"
+      - "scripts/verificar_workflows.py"
+      - "scripts/equipe/**"
+      - ".github/workflows/**"
+      - "redesign/router/auditoria_turno.py"
+      - "redesign/router/spec/**"
+      - "redesign/router/seth_gateway.py"
+      - "scripts/porques.py"
+      - "scripts/sessao_contexto.py"
+      - "scripts/sessao_claude_contexto.sh"
+      - "scripts/testar_sincronia.py"
+      - "config/porques.json"
+      - "config/cli/**"
+      - "redesign/sincronia/**"
+      - "PROTOCOLOS.md"
+      - "AGENTS.md"
+      - ".claude/**"
+      - ".github/workflows/sdd.yml"
+  workflow_dispatch: {}
+
+jobs:
+  sdd:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, fixado por SHA como em perimetro.yml
+        with:
+          fetch-depth: 0  # o gate de sincronia compara datas de commit: precisa do histórico inteiro
+
+      - name: pytest fixado
+        run: python3 -m pip install --disable-pip-version-check pytest==9.2.0
+
+      - name: PyYAML fixado (scripts/verificar_workflows.py lê os workflows; sem ele o passo falha fechado)
+        run: python3 -m pip install --disable-pip-version-check pyyaml==6.0.3
+
+      - name: Testes dos componentes SDD
+        run: |
+          # esqueleto: pasta derivada de dado local não vai no clone
+          ALVOS=""; for d in redesign/sdd_flow/tests redesign/review_mesh redesign/project_kit redesign/evidence_ledger redesign/painel_operacional redesign/obsidian redesign/nova_versao/tests redesign/projeto_indice/tests redesign/alexandria/tests redesign/metacognicao/tests redesign/corpo/tests redesign/conexoes/tests redesign/avaliacao/tests redesign/sentidos/tests redesign/confiabilidade/tests redesign/rotas/tests redesign/mvp_autoaprimoramento/tests redesign/nucleo-desenvolvimento/tests ferramentas/test_ferramentas.py; do [ -e "$d" ] && ALVOS="$ALVOS $d"; done
+          python3 -m pytest -q $ALVOS
+
+      - name: Gate de sincronia das specs (antes dos ciclos, que regeneram o drift)
+        run: |
+          python3 -I scripts/gate_spec_sync.py --selftest
+          python3 -I scripts/gate_spec_sync.py
+
+      - name: Ciclo SDD sobre o próprio sdd_flow
+        run: python3 redesign/sdd_flow/runner.py "$RUNNER_TEMP/state.json" cycle redesign/sdd_flow/spec redesign/sdd_flow/spec/acceptance.json --scope redesign/sdd_flow
+
+      - name: Ciclo SDD sobre a spec-mãe da nova versão (Experimento GPT)
+        run: python3 redesign/sdd_flow/runner.py "$RUNNER_TEMP/state-nv.json" cycle redesign/nova_versao/spec redesign/nova_versao/spec/acceptance.json --scope redesign/nova_versao
+
+      - name: Âncora e critérios dos componentes existentes
+        run: |
+          python3 redesign/sdd_flow/anchor.py . redesign/sdd_flow redesign/project_kit redesign/review_mesh redesign/evidence_ledger redesign/painel_operacional redesign/nova_versao redesign/alexandria redesign/metacognicao redesign/corpo redesign/conexoes redesign/avaliacao redesign/sentidos redesign/nucleo-desenvolvimento
+          python3 redesign/sdd_flow/spec_gate.py check redesign/nucleo-desenvolvimento/spec
+          for c in project_kit review_mesh evidence_ledger painel_operacional nova_versao alexandria metacognicao corpo conexoes avaliacao sentidos sincronia; do
+            python3 redesign/sdd_flow/acceptance_runner.py "redesign/$c/spec/acceptance.json" "$RUNNER_TEMP/$c-evidence.json"
+            python3 redesign/sdd_flow/criterion_drift.py "redesign/$c/spec/spec.md" "$RUNNER_TEMP/$c-evidence.json" "$RUNNER_TEMP/$c-drift.md"
+          done
+
+      - name: Indicadores de qualidade de LLM (selftest e leitura das skills)
+        run: |
+          python3 -I redesign/painel_operacional/qualidade_llm.py --selftest
+          python3 redesign/painel_operacional/qualidade_llm.py > "$RUNNER_TEMP/qualidade.json"
+          python3 -c "import json,sys; d=json.load(open(sys.argv[1])); bad=[s for s in d['skills'] if s['problemas']]; print('skills com problema:', [(s['skill'], s['problemas']) for s in bad]); sys.exit(1 if bad else 0)" "$RUNNER_TEMP/qualidade.json"
+
+      - name: Medições de LLM (selftests offline)
+        run: |
+          python3 -I scripts/medir_recuperacao.py --selftest
+          python3 -I scripts/medir_contexto_efetivo.py --selftest
+          python3 -I scripts/teste_portugues.py --selftest
+
+      - name: Voz do sistema (selftest offline)
+        run: python3 -I scripts/agata_falar.py --selftest
+
+      - name: Projeto SDD declarativo (selftest offline)
+        run: python3 -I redesign/sdd_flow/project.py --selftest
+
+      - name: Pacote mecânico (turno, gancho Stop, mecanismos do Conselho)
+        run: |
+          python3 scripts/testar_turno.py
+          python3 -I -B scripts/testar_agata_doctor.py
+          python3 scripts/turno.py --selftest
+          python3 redesign/router/auditoria_turno.py --selftest
+          python3 scripts/testar_mecanismos.py
+          python3 scripts/conselho_mecanismos.py --verificar
+          python3 -I scripts/equipe/diff_limpo.py --selftest
+          python3 -I scripts/equipe/numero_memorias.py --selftest
+          python3 -I scripts/equipe/trava.py --selftest
+          for h in .githooks/*; do head -1 "$h" | grep -q "^#!.*sh" || continue; bash -n "$h"; done
+          python3 scripts/testar_sincronia.py
+          python3 -I scripts/sessao_contexto.py --selftest
+          python3 -I scripts/porques.py --selftest
+          python3 scripts/porques.py --verificar
+          python3 -I scripts/equipe/ancora_indice.py --selftest
+          python3 -I scripts/verificar_workflows.py --selftest
+          python3 -I scripts/verificar_workflows.py
+      - name: Projeto índice (destinos, teto, ESTADO em dia)
+        run: |
+          python3 redesign/projeto_indice/verificar_destinos.py
+          python3 redesign/projeto_indice/teto.py
+          python3 scripts/gerar_estado.py --verificar

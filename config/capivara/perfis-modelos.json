@@ -1,0 +1,122 @@
+{
+  "_como_usar": "Gerado por scripts/capivara_perfis.py a partir de config/capivara/capacidades.json (fonte única) — não editar à mão; rode capivara_capacidades.py e depois capivara_perfis.py. MEMÓRIAS (667).",
+  "medido_em": "2026-12-15",
+  "filas": {
+    "seth-rapido": [
+      "ollama-local/qwen3-30b-a3b-64k:latest",
+      "ollama-local/qwen3.5-9b-64k:latest",
+      "gemini/gemini-3.5-flash-lite",
+      "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "nvidia/thinkingmachines/inkling-2-mini",
+      "nvidia/poolside/laguna-xs-2.1",
+      "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+      "zai/glm-4.7-flash"
+    ],
+    "seth-livre": [
+      "ollama-local/qwen3-30b-a3b-64k:latest",
+      "ollama-local/qwen3.5-9b-64k:latest",
+      "nvidia/stepfun-ai/step-5-preview",
+      "nvidia/thinkingmachines/inkling-2-mini",
+      "gemini/gemini-3.5-flash-lite",
+      "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "nvidia/thinkingmachines/inkling-2-small",
+      "zai/glm-4.7-flash"
+    ],
+    "seth-pesado": [
+      "ollama-local/qwen3-30b-a3b-64k:latest",
+      "nvidia/stepfun-ai/step-5-preview",
+      "nvidia/moonshotai/kimi-k3.1-pro",
+      "nvidia/thinkingmachines/inkling-2-small",
+      "nvidia/thinkingmachines/inkling-2-mini",
+      "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "gemini/gemini-3.5-flash-lite",
+      "ollama-local/qwen3.5-9b-64k:latest"
+    ],
+    "seth-codigo": [
+      "ollama-local/qwen3-30b-a3b-64k:latest",
+      "nvidia/poolside/laguna-xs-2.1",
+      "nvidia/stepfun-ai/step-5-preview",
+      "nvidia/thinkingmachines/inkling-2-small",
+      "nvidia/thinkingmachines/inkling-2-mini",
+      "openrouter/cohere/north-mini-code:free",
+      "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+      "gemini/gemini-3-flash-preview",
+      "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "zai/glm-4.7-flash",
+      "ollama-local/qwen3.5-9b-64k:latest"
+    ]
+  },
+  "modelos": {
+    "gemini/gemini-3-flash-preview": {
+      "janela": 1048576,
+      "saida_max": 65536,
+      "fonte": "omniroute /v1/models"
+    },
+    "gemini/gemini-3.5-flash-lite": {
+      "janela": 1048576,
+      "saida_max": 65536,
+      "fonte": "documentação oficial: https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite (lido em 13/10/2026)"
+    },
+    "nvidia/moonshotai/kimi-k3.1-pro": {
+      "janela": 1048576,
+      "saida_max": null,
+      "fonte": "nvidia /v1/models (lista pública)"
+    },
+    "nvidia/nvidia/nemotron-3-ultra-550b-a55b": {
+      "janela": null,
+      "saida_max": null,
+      "fonte": "nao_medido"
+    },
+    "nvidia/nvidia/nemotron-3.5-bolt-e4b": {
+      "janela": null,
+      "saida_max": null,
+      "fonte": "nao_medido"
+    },
+    "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b": {
+      "janela": null,
+      "saida_max": null,
+      "fonte": "nao_medido"
+    },
+    "nvidia/poolside/laguna-xs-2.1": {
+      "janela": null,
+      "saida_max": null,
+      "fonte": "nao_medido"
+    },
+    "nvidia/stepfun-ai/step-5-preview": {
+      "janela": null,
+      "saida_max": null,
+      "fonte": "nao_medido"
+    },
+    "nvidia/thinkingmachines/inkling-2-mini": {
+      "janela": null,
+      "saida_max": null,
+      "fonte": "nao_medido"
+    },
+    "nvidia/thinkingmachines/inkling-2-small": {
+      "janela": null,
+      "saida_max": null,
+      "fonte": "nao_medido"
+    },
+    "ollama-local/qwen3-30b-a3b-64k:latest": {
+      "janela": 65536,
+      "saida_max": null,
+      "fonte": "ollama num_ctx"
+    },
+    "ollama-local/qwen3.5-9b-64k:latest": {
+      "janela": 65536,
+      "saida_max": null,
+      "fonte": "ollama num_ctx"
+    },
+    "openrouter/cohere/north-mini-code:free": {
+      "janela": 256000,
+      "saida_max": 64000,
+      "fonte": "omniroute /v1/models"
+    },
+    "zai/glm-4.7-flash": {
+      "janela": null,
+      "saida_max": null,
+      "fonte": "nao_medido"
+    }
+  }
+}

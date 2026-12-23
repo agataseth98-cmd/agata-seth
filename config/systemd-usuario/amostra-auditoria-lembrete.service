@@ -1,0 +1,6 @@
+[Unit]
+Description=Lembrete: encerrar a amostra do verificador (janela de 14 dias)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/notify-send -a Agata "Amostra do verificador: 14 dias" "Hora de rotular e desligar a amostra (AGATA_AUDITORIA_AMOSTRA). Veja o arquivo ~/.cache/agata/auditoria-amostra.inicio.txt."

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agata Monitor</title>
+<style>
+  :root {
+    --bg: #0a0e14;
+    --bg-elevated: #111820;
+    --fg: #e8eaed;
+    --muted: #7a8696;
+    --accent: #00d4aa;
+    --accent-dim: rgba(0, 212, 170, 0.15);
+    --warn: #ffb800;
+    --crit: #ff4757;
+    --border: #1e2a3a;
+    --card: #151d28;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+    --font-ui: 'IBM Plex Sans', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f5f7fa; --bg-elevated: #ffffff; --fg: #1a1f2e; --muted: #6b7280; --border: #e1e4eb; --card: #ffffff; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-ui); background: var(--bg); color: var(--fg); min-height: 100vh; line-height: 1.5; }
+  .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  h1 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
+  .status { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--muted); }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--crit); transition: background 0.3s; }
+  .status-dot.ok { background: var(--accent); }
+  .status-dot.warn { background: var(--warn); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; transition: border-color 0.2s, box-shadow 0.2s; }
+  .card:hover { border-color: var(--accent); box-shadow: 0 4px 20px var(--accent-dim); }
+  .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .card-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+  .card-value { font-family: var(--font-mono); font-size: 2.5rem; font-weight: 700; line-height: 1; }
+  .card-sub { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+  .metric-row { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--border); font-size: 0.875rem; }
+  .metric-row:first-child { border-top: none; padding-top: 0; }
+  .metric-label { color: var(--muted); }
+  .metric-value { font-family: var(--font-mono); font-weight: 600; }
+  .metric-value.warn { color: var(--warn); }
+  .metric-value.crit { color: var(--crit); }
+  .metric-value.ok { color: var(--accent); }
+  .progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-top: 12px; }
+  .progress-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease, background 0.3s; }
+  .progress-fill.ok { background: var(--accent); }
+  .progress-fill.warn { background: var(--warn); }
+  .progress-fill.crit { background: var(--crit); }
+  .chart { height: 120px; margin-top: 16px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.625rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .badge.ok { background: var(--accent-dim); color: var(--accent); }
+  .badge.warn { background: rgba(255,184,0,0.15); color: var(--warn); }
+  .badge.crit { background: rgba(255,71,87,0.15); color: var(--crit); }
+  .hidden { display: none !important; }
+  @media (max-width: 640px) { .container { padding: 16px; } .card-value { font-size: 2rem; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Agata Monitor</h1>
+    <div class="status">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Conectando…</span>
+      <span id="lastUpdate" style="margin-left:12px;font-family:var(--font-mono);font-size:0.75rem;"></span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- CPU -->
+    <section class="card" id="cardCpu">
+      <div class="card-header"><span class="card-title">CPU</span><span class="badge ok" id="cpuBadge">OK</span></div>
+      <div class="card-value" id="cpuTemp">—°C</div>
+      <div class="card-sub" id="cpuUsage">—% uso · — núcleos</div>
+      <div class="progress-bar"><div class="progress-fill ok" id="cpuProgress" style="width:0%"></div></div>
+      <canvas class="chart" id="cpuChart"></canvas>
+    </section>
+
+    <!-- GPU -->
+    <section class="card" id="cardGpu">
+      <div class="card-header"><span class="card-title">GPU</span><span class="badge ok" id="gpuBadge">OK</span></div>
+      <div class="card-value" id="gpuTemp">—°C</div>
+      <div class="card-sub" id="gpuInfo">—</div>
+      <div class="progress-bar"><div class="progress-fill ok" id="gpuProgress" style="width:0%"></div></div>
+      <canvas class="chart" id="gpuChart"></canvas>
+    </section>
+
+    <!-- Memory -->
+    <section class="card" id="cardMem">
+      <div class="card-header"><span class="card-title">Memória</span><span class="badge ok" id="memBadge">OK</span></div>
+      <div class="card-value" id="memPercent">—%</div>
+      <div class="card-sub" id="memDetail">— / — GB</div>
+      <div class="progress-bar"><div class="progress-fill ok" id="memProgress" style="width:0%"></div></div>
+      <canvas class="chart" id="memChart"></canvas>
+    </section>
+
+    <!-- Disk -->
+    <section class="card" id="cardDisk">
+      <div class="card-header"><span class="card-title">Disco</span><span class="badge ok" id="diskBadge">OK</span></div>
+      <div class="card-value" id="diskPercent">—%</div>
+      <div class="card-sub" id="diskDetail">—</div>
+      <div class="progress-bar"><div class="progress-fill ok" id="diskProgress" style="width:0%"></div></div>
+    </section>
+
+    <!-- Network -->
+    <section class="card" id="cardNet">
+      <div class="card-header"><span class="card-title">Rede</span><span class="badge ok" id="netBadge">OK</span></div>
+      <div class="card-value" id="netLatency">— ms</div>
+      <div class="card-sub" id="netLoss">Perda: —%</div>
+      <div class="metric-row"><span class="metric-label">8.8.8.8</span><span class="metric-value" id="netGoogle">— ms</span></div>
+      <div class="metric-row"><span class="metric-label">1.1.1.1</span><span class="metric-value" id="netCloudflare">— ms</span></div>
+      <div class="metric-row"><span class="metric-label">google.com</span><span class="metric-value" id="netGoogleCom">— ms</span></div>
+    </section>
+
+    <!-- FPS / Gaming -->
+    <section class="card" id="cardFps">
+      <div class="card-header"><span class="card-title">Gaming</span><span class="badge" id="fpsBadge">—</span></div>
+      <div class="card-value" id="fpsValue">— FPS</div>
+      <div class="card-sub" id="fpsMethod">Método: —</div>
+      <div class="metric-row"><span class="metric-label">Processos de jogo</span><span class="metric-value" id="gameProcs">—</span></div>
+    </section>
+
+    <!-- Top Processes -->
+    <section class="card" id="cardProc">
+      <div class="card-header"><span class="card-title">Top Processos</span></div>
+      <div id="topCpuList" style="font-size:0.8rem;"></div>
+      <div id="topMemList" style="font-size:0.8rem;margin-top:12px;"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+const CONFIG = {
+  metricsPath: '/metrics.jsonl',
+  refreshMs: 2000,
+  historyMax: 60,
+  thresholds: {
+    cpu_temp: {warn: 75, crit: 85},
+    gpu_temp: {warn: 80, crit: 90},
+    mem_percent: {warn: 80, crit: 90},
+    disk_percent: {warn: 85, crit: 95},
+    latency_ms: {warn: 100, crit: 300}
+  }
+};
+
+const state = {
+  history: { cpu: [], gpu: [], mem: [], disk: [], net: [] },
+  connected: false,
+  lastFetch: 0
+};
+
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
+
+function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+function level(value, thresholds) {
+  if (value >= thresholds.crit) return 'crit';
+  if (value >= thresholds.warn) return 'warn';
+  return 'ok';
+}
+function fmtTemp(c) { return c > 0 ? `${c}°C` : '—'; }
+function fmtPct(p) { return p >= 0 ? `${p}%` : '—'; }
+function fmtBytes(kb) { return kb ? (kb / 1024 / 1024).toFixed(1) + ' GB' : '—'; }
+function nowISO() { return new Date().toISOString(); }
+
+async function fetchMetrics() {
+  try {
+    const resp = await fetch(CONFIG.metricsPath, { cache: 'no-store' });
+    if (!resp.ok) throw new Error(resp.statusText);
+    const contentType = resp.headers.get('content-type') || '';
+    let data;
+    if (contentType.includes('application/json')) {
+      const json = await resp.json();
+      // Server returns array of recent metrics, take the latest
+      data = Array.isArray(json) ? json[json.length - 1] : json;
+    } else {
+      const text = await resp.text();
+      const lines = text.trim().split('\n').filter(Boolean);
+      const latest = lines[lines.length - 1];
+      if (!latest) return;
+      data = JSON.parse(latest);
+    }
+    if (!data) return;
+    state.connected = true;
+    state.lastFetch = Date.now();
+    updateUI(data);
+    updateCharts(data);
+  } catch (e) {
+    state.connected = false;
+    updateConnectionStatus();
+  }
+}
+
+function updateConnectionStatus() {
+  const dot = $('#statusDot'), text = $('#statusText'), last = $('#lastUpdate');
+  if (state.connected) {
+    dot.className = 'status-dot ok';
+    text.textContent = 'Conectado';
+    last.textContent = `Última: ${new Date(state.lastFetch).toLocaleTimeString()}`;
+  } else {
+    dot.className = 'status-dot';
+    text.textContent = 'Desconectado';
+    last.textContent = '';
+  }
+}
+
+function updateUI(d) {
+  const cpu = d.cpu || {}, gpu = d.gpu || {}, mem = d.memory || {};
+  const disk = d.disk || [], net = d.network || [], fps = d.fps || {}, proc = d.processes || {};
+
+  // CPU
+  const cpuTemp = cpu.temp_c || 0;
+  const cpuLvl = level(cpuTemp, CONFIG.thresholds.cpu_temp);
+  $('#cpuTemp').textContent = fmtTemp(cpuTemp);
+  $('#cpuUsage').textContent = `${cpu.usage_percent || 0}% uso · ${cpu.cores || '?'} núcleos`;
+  $('#cpuProgress').style.width = `${clamp(cpuTemp, 0, 100)}%`;
+  $('#cpuProgress').className = `progress-fill ${cpuLvl}`;
+  $('#cpuBadge').className = `badge ${cpuLvl}`;
+  $('#cpuBadge').textContent = cpuLvl.toUpperCase();
+
+  // GPU - find first vendor with data
+  let gpuTemp = 0, gpuUtil = 0, gpuVendor = '—';
+  for (const v of ['nvidia', 'amd', 'intel']) {
+    if (gpu[v] && gpu[v].temp_c > 0) {
+      gpuTemp = gpu[v].temp_c;
+      gpuUtil = gpu[v].usage_percent || 0;
+      gpuVendor = v.toUpperCase();
+      break;
+    }
+  }
+  const gpuLvl = level(gpuTemp, CONFIG.thresholds.gpu_temp);
+  $('#gpuTemp').textContent = fmtTemp(gpuTemp);
+  $('#gpuInfo').textContent = `${gpuVendor} · ${gpuUtil}% uso · ${gpu.nvidia?.memory_used_mb ? `${gpu.nvidia.memory_used_mb}/${gpu.nvidia.memory_total_mb} MB` : ''}`.trim();
+  $('#gpuProgress').style.width = `${clamp(gpuTemp, 0, 100)}%`;
+  $('#gpuProgress').className = `progress-fill ${gpuLvl}`;
+  $('#gpuBadge').className = `badge ${gpuLvl}`;
+  $('#gpuBadge').textContent = gpuLvl.toUpperCase();
+
+  // Memory
+  const memPct = mem.percent || 0;
+  const memLvl = level(memPct, CONFIG.thresholds.mem_percent);
+  $('#memPercent').textContent = fmtPct(memPct);
+  $('#memDetail').textContent = `${fmtBytes(mem.used_kb)} / ${fmtBytes(mem.total_kb)}`;
+  $('#memProgress').style.width = `${memPct}%`;
+  $('#memProgress').className = `progress-fill ${memLvl}`;
+  $('#memBadge').className = `badge ${memLvl}`;
+  $('#memBadge').textContent = memLvl.toUpperCase();
+
+  // Disk - worst mountpoint
+  let worstDisk = 0, worstMp = '';
+  for (const d of disk) {
+    if (d.percent > worstDisk) { worstDisk = d.percent; worstMp = d.mountpoint; }
+  }
+  const diskLvl = level(worstDisk, CONFIG.thresholds.disk_percent);
+  $('#diskPercent').textContent = fmtPct(worstDisk);
+  $('#diskDetail').textContent = worstMp || '—';
+  $('#diskProgress').style.width = `${worstDisk}%`;
+  $('#diskProgress').className = `progress-fill ${diskLvl}`;
+  $('#diskBadge').className = `badge ${diskLvl}`;
+  $('#diskBadge').textContent = diskLvl.toUpperCase();
+
+  // Network - average of targets
+  let totalLat = 0, count = 0, totalLoss = 0;
+  const netMap = {};
+  for (const n of net) {
+    netMap[n.target] = n;
+    if (n.avg_latency_ms > 0) { totalLat += n.avg_latency_ms; count++; }
+    totalLoss += n.packet_loss_percent || 0;
+  }
+  const avgLat = count ? Math.round(totalLat / count) : 0;
+  const avgLoss = net.length ? Math.round(totalLoss / net.length) : 0;
+  const netLvl = level(avgLat, CONFIG.thresholds.latency_ms);
+  $('#netLatency').textContent = avgLat > 0 ? `${avgLat} ms` : '—';
+  $('#netLoss').textContent = `Perda: ${avgLoss}%`;
+  $('#netLatency').className = `card-value ${netLvl}`;
+  $('#netBadge').className = `badge ${netLvl}`;
+  $('#netBadge').textContent = netLvl.toUpperCase();
+  $('#netGoogle').textContent = netMap['8.8.8.8']?.avg_latency_ms ? `${netMap['8.8.8.8'].avg_latency_ms} ms` : '—';
+  $('#netCloudflare').textContent = netMap['1.1.1.1']?.avg_latency_ms ? `${netMap['1.1.1.1'].avg_latency_ms} ms` : '—';
+  $('#netGoogleCom').textContent = netMap['google.com']?.avg_latency_ms ? `${netMap['google.com'].avg_latency_ms} ms` : '—';
+
+  // FPS / Gaming
+  $('#fpsValue').textContent = fps.fps > 0 ? `${fps.fps} FPS` : '—';
+  $('#fpsMethod').textContent = `Método: ${fps.method || '—'}`;
+  const gameProcs = (proc.watch || []).filter(p => p.running).map(p => p.name).join(', ') || 'nenhum';
+  $('#gameProcs').textContent = gameProcs;
+  $('#fpsBadge').className = 'badge';
+  $('#fpsBadge').textContent = fps.fps > 0 ? 'ATIVO' : 'IDLE';
+
+  // Top Processes
+  let cpuHtml = '<strong>CPU:</strong> ';
+  if (proc.top_cpu?.length) {
+    cpuHtml += proc.top_cpu.map(p => `<span class="metric-value">${p.comm}</span> <span class="metric-label">${p.cpu}%</span>`).join(' · ');
+  } else { cpuHtml += '—'; }
+  $('#topCpuList').innerHTML = cpuHtml;
+
+  let memHtml = '<strong>RAM:</strong> ';
+  if (proc.top_mem?.length) {
+    memHtml += proc.top_mem.map(p => `<span class="metric-value">${p.comm}</span> <span class="metric-label">${p.mem}%</span>`).join(' · ');
+  } else { memHtml += '—'; }
+  $('#topMemList').innerHTML = memHtml;
+
+  updateConnectionStatus();
+}
+
+function updateCharts(d) {
+  const ts = Date.now();
+  // CPU
+  pushHistory('cpu', ts, d.cpu?.temp_c || 0);
+  drawChart('cpuChart', state.history.cpu, CONFIG.thresholds.cpu_temp);
+  // GPU
+  let gpuTemp = 0;
+  for (const v of ['nvidia', 'amd', 'intel']) {
+    if (d.gpu?.[v]?.temp_c > 0) { gpuTemp = d.gpu[v].temp_c; break; }
+  }
+  pushHistory('gpu', ts, gpuTemp);
+  drawChart('gpuChart', state.history.gpu, CONFIG.thresholds.gpu_temp);
+  // Memory
+  pushHistory('mem', ts, d.memory?.percent || 0);
+  drawChart('memChart', state.history.mem, CONFIG.thresholds.mem_percent);
+}
+
+function pushHistory(key, ts, value) {
+  const h = state.history[key];
+  h.push({ts, value});
+  if (h.length > CONFIG.historyMax) h.shift();
+}
+
+function drawChart(canvasId, data, thresholds) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.scale(dpr, dpr);
+  const w = rect.width, h = rect.height;
+  ctx.clearRect(0, 0, w, h);
+
+  if (data.length < 2) return;
+
+  const maxVal = Math.max(100, thresholds.crit * 1.2);
+  const minVal = 0;
+  const stepX = w / (CONFIG.historyMax - 1);
+  const startIdx = Math.max(0, CONFIG.historyMax - data.length);
+
+  // Grid lines
+  ctx.strokeStyle = '#1e2a3a';
+  ctx.lineWidth = 1;
+  [0.25, 0.5, 0.75, 1].forEach(frac => {
+    const y = h * frac;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  });
+
+  // Threshold lines
+  const warnY = h * (1 - thresholds.warn / maxVal);
+  const critY = h * (1 - thresholds.crit / maxVal);
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = '#ffb800'; ctx.beginPath(); ctx.moveTo(0, warnY); ctx.lineTo(w, warnY); ctx.stroke();
+  ctx.strokeStyle = '#ff4757'; ctx.beginPath(); ctx.moveTo(0, critY); ctx.lineTo(w, critY); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Data line
+  ctx.strokeStyle = '#00d4aa';
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  data.forEach((pt, i) => {
+    const x = (startIdx + i) * stepX;
+    const y = h * (1 - clamp(pt.value, minVal, maxVal) / maxVal);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+
+  // Fill
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, 'rgba(0,212,170,0.15)');
+  grad.addColorStop(1, 'rgba(0,212,170,0)');
+  ctx.fillStyle = grad;
+  ctx.lineTo(w, h);
+  ctx.lineTo(0, h);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function start() {
+  fetchMetrics();
+  setInterval(fetchMetrics, CONFIG.refreshMs);
+}
+
+document.addEventListener('DOMContentLoaded', start);
+</script>
+</body>
+</html>

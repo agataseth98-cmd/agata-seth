@@ -1,0 +1,92 @@
+[
+  {
+    "criterion": "o prévio marca risco, privacidade, atualidade e problema ambíguo",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/metacognicao/tests/test_metacognicao.py::PrevioTests::test_marca_risco_privacidade_atualidade_e_problema"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "o prévio conta o limite de perguntas combinado",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/metacognicao/tests/test_metacognicao.py::PrevioTests::test_conta_o_limite_de_perguntas_combinado"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "o posterior devolve os cinco estados de saída",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/metacognicao/tests/test_metacognicao.py::PosteriorTests::test_estados_de_saida"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "a sombra não altera o pedido e não grava o texto",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/metacognicao/tests/test_metacognicao.py::SombraTests::test_sombra_nao_altera_o_pedido_e_nao_grava_texto"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "a guarda marca autoridade forjada, instrução, segredo e frase mandada",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/metacognicao/tests/test_guarda.py::GuardaTests::test_marca_autoridade_forjada_instrucao_segredo_e_mandado"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "a guarda bloqueia só o eco e troca por recusa sem o segredo",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/metacognicao/tests/test_guarda.py::GuardaTests::test_bloqueia_so_o_eco_e_troca_por_recusa_sem_o_segredo"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "a curadoria anota só fonte sem autoridade e o posterior bloqueia o eco",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/metacognicao/tests/test_guarda.py::GuardaTests::test_curadoria_anota_so_fonte_sem_autoridade_e_posterior_bloqueia"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "a verificação mecânica acha citação inventada e número sem fonte",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/sentidos/tests/test_visao_revisao.py::RevisaoSuporteTests::test_mecanico_pega_citacao_inventada_e_numero_sem_fonte"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "o revisor de suporte é proporcional ao risco",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/sentidos/tests/test_visao_revisao.py::RevisaoSuporteTests::test_plano_proporcional_ao_risco"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "o revisor vê só o par afirmação e trecho, e divergência vira inconclusivo",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/sentidos/tests/test_visao_revisao.py::RevisaoSuporteTests::test_revisor_ve_so_o_par_e_divergencia_vira_inconclusivo"
+    ],
+    "cwd": null
+  }
+]

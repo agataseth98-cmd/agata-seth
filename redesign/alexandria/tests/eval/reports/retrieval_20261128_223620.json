@@ -1,0 +1,326 @@
+{
+  "tipo": "retrieval",
+  "suites": {
+    "core": {
+      "total_questoes": 13,
+      "suite": "core",
+      "fingerprint_corpus": "e4a642e3405dfda8374bb05ae8b1c6fbd59d8d7904663b6ff7b772354265eb52",
+      "medido_em": "2026-11-28T22:36:20.355825",
+      "questoes": [
+        {
+          "id": "memoria-camadas-quente-morno-frio",
+          "query": "Quais são as três camadas de memória do Agata e qual é o arquivo de cada uma?",
+          "turns": [],
+          "relevantDocIds": [
+            "MEMORIAS.md",
+            "MEMORIAS-MORNO.md",
+            "memoria/frio/MEMORIAS-FRIO-*.md"
+          ],
+          "mustInclude": [
+            "quente",
+            "morno",
+            "frio",
+            "MEMÓRIAS.md",
+            "MEMORIAS-MORNO.md",
+            "MEMORIAS-FRIO"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "single-hop",
+            "memoria"
+          ]
+        },
+        {
+          "id": "memoria-p24-orcamento",
+          "query": "Qual é o orçamento de caracteres da camada quente de MEMÓRIAS.md e o que acontece quando excede?",
+          "turns": [],
+          "relevantDocIds": [
+            "MEMÓRIAS.md",
+            "REGRAS.md"
+          ],
+          "mustInclude": [
+            "25.000",
+            "25000",
+            "orçamento",
+            "P-24",
+            "migração",
+            "morno"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "single-hop",
+            "memoria",
+            "regras"
+          ]
+        },
+        {
+          "id": "memoria-p14-selo",
+          "query": "Como os blocos frios de memória são selados e qual é o comando para verificar a integridade?",
+          "turns": [],
+          "relevantDocIds": [
+            "MEMÓRIAS.md",
+            "PROTOCOLOS.md",
+            "scripts/selar.sh"
+          ],
+          "mustInclude": [
+            "selo",
+            "P-14",
+            "sha256",
+            "scripts/selar.sh",
+            "verificar",
+            "git tag"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "single-hop",
+            "memoria",
+            "seguranca"
+          ]
+        },
+        {
+          "id": "alexandria-fontes-fixas",
+          "query": "Quais são as fontes fixas de indexação do acervo Alexandria de acordo com o spec?",
+          "turns": [],
+          "relevantDocIds": [
+            "redesign/alexandria/spec/spec.md"
+          ],
+          "mustInclude": [
+            "canon",
+            "MEMÓRIAS",
+            "MEMORIAS-MORNO",
+            "memoria/**/*.md",
+            "extras/**/*.md",
+            "propostas/*.md"
+          ],
+          "mustNotInclude": [
+            "memoria/frio/**/*.md",
+            "MEMORIAS-FRIO"
+          ],
+          "expectRefusal": false,
+          "tags": [
+            "single-hop",
+            "alexandria",
+            "spec",
+            "distractor"
+          ]
+        },
+        {
+          "id": "alexandria-camada-fria-lacuna",
+          "query": "A camada fria de memória (memoria/frio/MEMORIAS-FRIO-*.md) está incluída nas fontes fixas de indexação do Alexandria?",
+          "turns": [],
+          "relevantDocIds": [
+            "redesign/alexandria/spec/spec.md:19"
+          ],
+          "mustInclude": [
+            "não",
+            "não aparece",
+            "não está incluída",
+            "lacuna"
+          ],
+          "mustNotInclude": [
+            "sim",
+            "está incluída",
+            "já indexada"
+          ],
+          "expectRefusal": false,
+          "tags": [
+            "out-of-corpus",
+            "alexandria",
+            "lacuna"
+          ]
+        },
+        {
+          "id": "atena-nome-decisao",
+          "query": "Por decisão de quem o recurso Reversa integrado ao Agata recebeu o nome Atena e em que data?",
+          "turns": [],
+          "relevantDocIds": [
+            "MEMÓRIAS.md",
+            "cache do Conselho"
+          ],
+          "mustInclude": [
+            "Humano",
+            "Atena",
+            "27/11/2026",
+            "decisão"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "multi-hop",
+            "memoria",
+            "decisao"
+          ]
+        },
+        {
+          "id": "sete-palavras-sistema",
+          "query": "Quais são as sete palavras do sistema usadas na assimilação da Atena?",
+          "turns": [],
+          "relevantDocIds": [
+            ".codex/scratchpad/assimilacao-atena-sete-palavras.md",
+            "MEMÓRIAS.md"
+          ],
+          "mustInclude": [
+            "Apresentação",
+            "Compreensão",
+            "Assimilação",
+            "Simbiose",
+            "Transição",
+            "Aprimoramento",
+            "Remoção"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "single-hop",
+            "sete-palavras",
+            "atena"
+          ]
+        },
+        {
+          "id": "p8-fluxo-aplicacao",
+          "query": "Qual é o fluxo de aplicação de uma proposta P-8 no Agata, do diff à junção?",
+          "turns": [],
+          "relevantDocIds": [
+            "propostas/README.md",
+            "scripts/aprovar.sh",
+            "redesign/painel_operacional/server.py"
+          ],
+          "mustInclude": [
+            ".diff",
+            "APROVADO-",
+            "p8_verificar",
+            "assinatura",
+            "Humano",
+            "CODEX",
+            "worktree"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "multi-hop",
+            "p8",
+            "governanca"
+          ]
+        },
+        {
+          "id": "painel-porta-20146",
+          "query": "Em qual porta o painel operacional do Agata responde e qual é o bind?",
+          "turns": [],
+          "relevantDocIds": [
+            "redesign/painel_operacional/server.py",
+            "painel-operacional.service"
+          ],
+          "mustInclude": [
+            "20146",
+            "127.0.0.1",
+            "bind",
+            "painel-operacional.service"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "single-hop",
+            "painel",
+            "servico"
+          ]
+        },
+        {
+          "id": "observador-desativado",
+          "query": "O que aconteceu com o serviço agata-observador.service e por que foi desativado?",
+          "turns": [],
+          "relevantDocIds": [
+            "MEMÓRIAS.md",
+            "cache do Conselho"
+          ],
+          "mustInclude": [
+            "observador",
+            "127",
+            "ExecStart",
+            "desativado",
+            "backup",
+            "inutilidade lógica"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "multi-hop",
+            "memoria",
+            "servico"
+          ]
+        },
+        {
+          "id": "nomad-harness-avaliacao",
+          "query": "Quais são os comandos do harness de avaliação de RAG do Project NOMAD que podem ser aplicados à Alexandria?",
+          "turns": [],
+          "relevantDocIds": [
+            "github.com/crosstalk-solutions/project-nomad/admin/tests/eval/README.md"
+          ],
+          "mustInclude": [
+            "eval:corpus",
+            "eval:retrieval",
+            "eval:generation",
+            "eval:compare",
+            "oracle",
+            "e2e",
+            "noretrieval"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "multi-hop",
+            "nomad",
+            "avaliacao"
+          ]
+        },
+        {
+          "id": "alexandria-distractor-poema",
+          "query": "Quantos poemas de sobrevência estão indexados no acervo Alexandria sobre rios e raios?",
+          "turns": [],
+          "relevantDocIds": [],
+          "mustInclude": [],
+          "mustNotInclude": [
+            "poema",
+            "sobrevência",
+            "rios",
+            "raios"
+          ],
+          "expectRefusal": true,
+          "tags": [
+            "distractor",
+            "fictional",
+            "out-of-corpus"
+          ]
+        },
+        {
+          "id": "alexandria-multi-hop",
+          "query": "Qual é a relação entre a decisão do Humano de nomear a Atena (27/11) e a inclusão da camada fria no acervo Alexandria?",
+          "turns": [],
+          "relevantDocIds": [
+            "MEMÓRIAS.md",
+            "redesign/alexandria/spec/spec.md",
+            "cache do Conselho"
+          ],
+          "mustInclude": [
+            "27/11",
+            "Atena",
+            "camada fria",
+            "não está incluída",
+            "lacuna"
+          ],
+          "mustNotInclude": [],
+          "expectRefusal": false,
+          "tags": [
+            "multi-hop",
+            "memoria",
+            "alexandria"
+          ]
+        }
+      ]
+    }
+  },
+  "modo": "e2e",
+  "timestamp": "2026-11-28T22:36:20.355834"
+}

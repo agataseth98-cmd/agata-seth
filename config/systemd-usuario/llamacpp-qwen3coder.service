@@ -1,0 +1,11 @@
+[Unit]
+Description=llama.cpp local -- Qwen3-Coder-30B-A3B (especialista em codigo, uso do Goose)
+Documentation=file:///home/USUARIO/agata/redesign/router/llamacpp.md
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/llama-server -m %h/.cache/agata/models/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf -ngl 999 --n-cpu-moe 36 --host 127.0.0.1 --port 20143 -c 16384 --alias qwen3-coder-30b-a3b --no-webui
+Restart=on-failure
+RestartSec=3
+Nice=5

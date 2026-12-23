@@ -1,0 +1,10 @@
+[Unit]
+Description=Rotina diária de preservação local das memórias do Agata
+
+[Timer]
+OnCalendar=*:0/10
+OnBootSec=3min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

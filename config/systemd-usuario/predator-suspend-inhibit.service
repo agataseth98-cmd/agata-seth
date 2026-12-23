@@ -1,0 +1,12 @@
+[Unit]
+Description=Contencao do loop espontaneo de suspend s2idle (notebook de desenvolvimento, ago/2026)
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/systemd-inhibit --what=idle:sleep --mode=block --who=predator-recovery --why="loop espontaneo de suspend s2idle, spd5118 falhando ao resumir -- contencao ate causa raiz ser resolvida" /usr/bin/sleep infinity
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

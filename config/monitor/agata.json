@@ -1,0 +1,122 @@
+{
+  "version": "1.0",
+  "service": {
+    "name": "agata-monitor",
+    "interval_seconds": 5,
+    "nice": 19,
+    "cpu_quota_percent": 1,
+    "memory_limit_mb": 50
+  },
+  "sensors": {
+    "cpu": {
+      "enabled": true,
+      "source": "auto",
+      "thermal_zones": [
+        "/sys/class/thermal/thermal_zone*/temp"
+      ],
+      "hwmon_path": "/sys/class/hwmon",
+      "fallback": [
+        "sensors",
+        "vcgencmd"
+      ]
+    },
+    "gpu": {
+      "enabled": true,
+      "vendors": [
+        "nvidia",
+        "amd",
+        "intel"
+      ],
+      "nvidia_smi": true,
+      "radeontop": false,
+      "intel_gpu_top": false
+    },
+    "memory": {
+      "enabled": true,
+      "source": "/proc/meminfo"
+    },
+    "disk": {
+      "enabled": true,
+      "mountpoints": [
+        "/",
+        "/home"
+      ],
+      "source": "df"
+    },
+    "network": {
+      "enabled": true,
+      "targets": [
+        "8.8.8.8",
+        "1.1.1.1",
+        "google.com"
+      ],
+      "timeout_ms": 1000,
+      "interface": "auto"
+    },
+    "fps": {
+      "enabled": true,
+      "method": "gamemode",
+      "gamescope": false,
+      "mangohud": false
+    },
+    "process": {
+      "enabled": true,
+      "watch": [
+        "steam",
+        "lutris",
+        "heroic",
+        "bottles",
+        "wine",
+        "gamescope",
+        "mangohud"
+      ],
+      "top_cpu": 5,
+      "top_mem": 5
+    }
+  },
+  "thresholds": {
+    "cpu_temp_c": {
+      "warn": 75,
+      "crit": 85
+    },
+    "gpu_temp_c": {
+      "warn": 80,
+      "crit": 90
+    },
+    "memory_percent": {
+      "warn": 80,
+      "crit": 90
+    },
+    "disk_percent": {
+      "warn": 85,
+      "crit": 95
+    },
+    "latency_ms": {
+      "warn": 100,
+      "crit": 300
+    },
+    "packet_loss_percent": {
+      "warn": 1,
+      "crit": 5
+    }
+  },
+  "output": {
+    "format": "jsonl",
+    "path": "~/.cache/agata/monitor/metrics.jsonl",
+    "rotate_max_mb": 10,
+    "rotate_keep": 3,
+    "also_stdout": false
+  },
+  "viewer": {
+    "port": 20147,
+    "bind": "127.0.0.1",
+    "enabled": true,
+    "theme": "dark",
+    "refresh_ms": 2000
+  },
+  "logging": {
+    "level": "warn",
+    "path": "~/.cache/agata/monitor/monitor.log",
+    "max_mb": 5
+  }
+}

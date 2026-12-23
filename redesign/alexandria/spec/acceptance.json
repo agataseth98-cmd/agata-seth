@@ -1,0 +1,281 @@
+[
+  {
+    "criterion": "o índice é reconstruível e determinístico",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_alexandria.py::AlexandriaTests::test_indice_reconstruivel_e_deterministico"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "hash que muda marca o derivado como pendente",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_alexandria.py::AlexandriaTests::test_hash_muda_e_derivado_fica_pendente"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "objeto privado não aparece em consulta pública",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_alexandria.py::AlexandriaTests::test_privado_nao_aparece_em_consulta_publica"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "busca semântica fora do ar degrada para léxico com rótulo",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_alexandria.py::AlexandriaTests::test_semantica_fora_degrada_para_lexico_com_rotulo"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "ausência sai como não encontrado nesta busca",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_alexandria.py::AlexandriaTests::test_ausencia_e_nao_encontrado_nesta_busca"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "skill selecionada não é executada e a quarentena fica fora",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_alexandria.py::AlexandriaTests::test_skill_selecionada_nao_executa_e_quarentena_fica_fora"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "a curadoria anota cópia, correção, autoridade e medição antiga e ordena as vigentes primeiro",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_curadoria.py::CuradoriaTests::test_copia_correcao_autoridade_e_medicao_anotadas_e_ordenadas"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "a entrada corrigida sai marcada só pela correção que a cita primeiro",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_curadoria.py::CorrecaoNoAcervoTests::test_entrada_corrigida_sai_marcada_so_pela_primeira_citada"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "o bloco de hidratação é rotulado, sem privado, com correção e teto",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_hidratacao.py::BlocoTests::test_bloco_rotulado_com_correcao_sem_privado_e_com_teto"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "o gateway só injeta a evidência com a variável ligada",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_hidratacao.py::GatewayTests::test_gateway_so_injeta_com_a_variavel"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "transições automáticas só vão até a quarentena e o Humano decide o resto",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_cadastro.py::CadastroTests::test_transicoes_automaticas_e_as_do_humano"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "o índice mostra externo só revisado com direitos; desconhecido vira referência sem texto",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_cadastro.py::CadastroTests::test_indice_so_mostra_externo_revisado_com_direitos"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "o índice de schema antigo é recusado com mensagem clara",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_cadastro.py::CadastroTests::test_indice_de_schema_antigo_e_recusado"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "upload e pasta recusam extensão, assinatura de executável e cabeçalho errado",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_aquisicao.py::AquisicaoTests::test_recusa_extensao_assinatura_e_cabecalho_errado"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "a quarentena sinaliza instrução embutida e restringe dado pessoal",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_aquisicao.py::AquisicaoTests::test_quarentena_sinaliza_instrucao_e_restringe_dado_pessoal"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "URL é baixada pelo egresso seguro, sem query, e só com status 200",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_aquisicao.py::AquisicaoTests::test_url_com_egresso_falso_limpa_query_e_exige_200"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "a suficiência pede pesquisa externa para pergunta volátil",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_suficiencia.py::SuficienciaTests::test_volatil_nunca_basta_so_com_o_acervo"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "pergunta com dado pessoal não sai para a pesquisa externa",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_externa.py::ExternaTests::test_pergunta_com_dado_pessoal_nao_sai"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "skill revogada some da sugestão e não pode ser usada",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_ciclo_skills.py::CicloSkillsTests::test_revogada_e_terminal_e_some_da_sugestao"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "a entrada corrigida sai marcada só pela correção que a cita primeiro",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_curadoria.py::CorrecaoNoAcervoTests::test_entrada_corrigida_sai_marcada_so_pela_primeira_citada"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "o gateway troca eco de segredo por recusa e mantém o fim do fluxo",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_gateway_novo.py::FlagsLigadasTests::test_liberar_retidos_troca_eco_de_segredo_pelo_metodo_real"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "o gateway não troca resposta com chamada de ferramenta",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_gateway_novo.py::FlagsLigadasTests::test_liberar_retidos_nao_troca_resposta_com_tool_calls"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "com as flags desligadas, o estado e a guarda não mudam a Seth",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_gateway_novo.py::FlagsDesligadasTests::test_saude_no_estado_so_com_a_flag"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "a Wikipédia entra só como evidência efêmera ou quarentena, pela política de egresso",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_fornecedores.py::WikipediaTests::test_guardar_extrato_entra_em_quarentena_com_origem"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "PDF sem leitor disponível é recusado com motivo claro, dentro do sandbox",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_fornecedores.py::PdfTests::test_sem_parser_nenhum_vira_motivo_claro"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "fornecedor que cai vira estado falhou, sem derrubar a pesquisa",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_externa.py::ExternaTests::test_fornecedor_que_cai_vira_estado_falhou_e_nao_quebra"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "modo auto para no léxico quando a suficiência basta",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_pesquisa.py::test_auto_para_no_lexico_quando_basta"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "modo auto acrescenta semântica e externa só quando faltar",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_pesquisa.py::test_auto_acrescenta_semantica_e_externa_quando_falta"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "modos explícitos fazem só o pedido",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_pesquisa.py::test_modos_explicitos_so_fazem_o_pedido"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "modo desconhecido é recusado",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_pesquisa.py::test_modo_desconhecido_levanta"
+    ],
+    "cwd": null
+  },
+  {
+    "criterion": "execução auto consulta o léxico primeiro e registra as etapas",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/alexandria/tests/test_pesquisa.py::test_executa_auto_com_consulta_falsa"
+    ],
+    "cwd": null
+  }
+]

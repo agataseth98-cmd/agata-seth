@@ -1,0 +1,184 @@
+[
+  {
+    "criterion": "gates de spec recusam seção não preenchida",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/sdd_flow/tests/test_spec_gate.py::test_init_blocks_until_all_sections_and_decision_are_filled"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.12s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:13+00:00"
+  },
+  {
+    "criterion": "critério com comando de retorno diferente de zero vira defeito na evidência",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/sdd_flow/tests/test_acceptance_runner.py::test_failed_acceptance_is_recorded_as_defect"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.06s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:13+00:00"
+  },
+  {
+    "criterion": "drift por critério falha quando falta evidência",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/sdd_flow/tests/test_criterion_drift.py::test_drift_reports_each_criterion_and_blocks_missing_evidence"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.04s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:13+00:00"
+  },
+  {
+    "criterion": "âncora recusa código sem dono na spec",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/sdd_flow/tests/test_anchor.py::test_orphan_code_blocks"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.04s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:14+00:00"
+  },
+  {
+    "criterion": "ciclo para no primeiro portão que falha",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/sdd_flow/tests/test_cycle.py::test_cycle_stops_at_first_failing_gate"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.09s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:14+00:00"
+  },
+  {
+    "criterion": "proposta grava um diff único e não deixa worktree temporária",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/sdd_flow/tests/test_proposal.py::test_proposal_builds_one_diff_and_leaves_no_worktree"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.07s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:14+00:00"
+  },
+  {
+    "criterion": "proposta com diff vazio ou erro de espaço é recusada sem gravar",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/sdd_flow/tests/test_proposal.py::test_empty_diff_is_refused"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.07s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:15+00:00"
+  },
+  {
+    "criterion": "handoff do GitHub exige ciclo registrado",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/sdd_flow/tests/test_github_flow.py::test_handoff_requires_recorded_cycle"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:15+00:00"
+  },
+  {
+    "criterion": "a verificação usa python -m pytest quando o binário não está no PATH",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/sdd_flow/tests/test_runner.py::test_verify_cai_para_python_m_pytest_quando_o_binario_nao_esta_no_path"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.44s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:16+00:00"
+  },
+  {
+    "criterion": "o ciclo de projeto roda sem escrever no projeto e registra no ledger",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/sdd_flow/tests/test_project.py::test_ciclo_roda_sem_escrever_no_projeto_e_registra_no_ledger"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.53s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:17+00:00"
+  },
+  {
+    "criterion": "critério reprovado vira evidência e código de saída 1",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/sdd_flow/tests/test_project.py::test_falha_de_criterio_vira_evidencia_e_codigo_de_saida_1"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.51s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:17+00:00"
+  },
+  {
+    "criterion": "o drift de arquivos compara com a execução anterior",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/sdd_flow/tests/test_project.py::test_segunda_execucao_mede_o_drift_de_arquivos"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 1.02s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:19+00:00"
+  },
+  {
+    "criterion": "comando livre no manifesto do projeto é recusado sem executar",
+    "status": "pass",
+    "classification": "verified",
+    "command": [
+      "pytest",
+      "-q",
+      "redesign/sdd_flow/tests/test_project.py::test_comando_livre_no_manifesto_e_recusado_sem_executar"
+    ],
+    "returncode": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.16s\n",
+    "stderr": "",
+    "at": "2026-12-18T11:17:19+00:00"
+  }
+]

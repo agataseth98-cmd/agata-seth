@@ -1,0 +1,9 @@
+[Unit]
+Description=Agata - dispara o teste dos 8 dias em 2026-09-04
+
+[Timer]
+OnCalendar=2026-09-04 10:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
